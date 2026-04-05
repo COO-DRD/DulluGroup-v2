@@ -1,0 +1,450 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.root{padding:1.5rem 0;font-family:var(--font-sans)}
+.tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.tab{font-size:12px;padding:5px 14px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);cursor:pointer;color:var(--color-text-secondary);background:transparent;transition:all .15s}
+.tab.on{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)}
+.view{display:none}.view.on{display:block}
+.lbl{font-size:11px;font-weight:500;color:var(--color-text-tertiary);letter-spacing:.06em;text-transform:uppercase;margin:16px 0 10px}
+.card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
+.card:hover{border-color:var(--color-border-secondary)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card-left{flex:1}
+.card-num{font-size:10px;font-family:var(--font-mono);color:var(--color-text-tertiary);margin-bottom:4px}
+.card-title{font-size:14px;font-weight:500;color:var(--color-text-primary);line-height:1.3}
+.card-hook{font-size:12px;color:var(--color-text-secondary);margin-top:3px;line-height:1.4}
+.card-right{text-align:right;flex-shrink:0}
+.card-price{font-size:13px;font-weight:500}
+.card-type{font-size:10px;color:var(--color-text-tertiary);margin-top:2px}
+.card-body{margin-top:12px;border-top:0.5px solid var(--color-border-tertiary);padding-top:12px;display:none}
+.card-body.open{display:block}
+.card-body p{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:8px}
+.card-body ul{padding-left:1rem;font-size:13px;color:var(--color-text-secondary);line-height:1.9}
+.card-body .outline{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 14px;margin-top:8px}
+.card-body .outline-title{font-size:11px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.card-body .outline li{font-size:12px;color:var(--color-text-secondary);line-height:1.8}
+.badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:middle}
+.b-pb{background:#E1F5EE;color:#0F6E56}
+.b-co{background:#EEEDFE;color:#3C3489}
+.b-fr{background:#FAEEDA;color:#633806}
+.b-flagship{background:#FAECE7;color:#712B13}
+.b-new{background:var(--color-background-success);color:var(--color-text-success)}
+.pillar-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.pillar{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px}
+.pillar-code{font-size:10px;font-family:var(--font-mono);color:var(--color-text-tertiary);margin-bottom:6px}
+.pillar-name{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.pillar-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5;margin-bottom:8px}
+.pillar-diag{font-size:11px;color:var(--color-text-tertiary);font-style:italic}
+.fw-block{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px;margin-bottom:10px}
+.fw-step{display:flex;gap:14px;align-items:flex-start;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.fw-step:last-child{border-bottom:none}
+.fw-circle{width:32px;height:32px;border-radius:50%;border:0.5px solid var(--color-border-primary);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--color-text-primary);flex-shrink:0}
+.fw-content{flex:1}
+.fw-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.fw-verb{font-size:11px;font-family:var(--font-mono);color:var(--color-text-tertiary);margin:2px 0}
+.fw-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.fw-output{font-size:11px;color:var(--color-text-tertiary);margin-top:4px}
+.connector{text-align:center;font-size:11px;color:var(--color-text-tertiary);padding:4px 0;font-family:var(--font-mono)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.met{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.met-l{font-size:11px;color:var(--color-text-tertiary);margin-bottom:3px}
+.met-v{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.note{border-left:2px solid var(--color-border-secondary);padding:8px 12px;font-size:12px;color:var(--color-text-secondary);margin-top:10px;border-radius:0}
+.seq-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:12px}
+.seq-num{width:24px;height:24px;border-radius:50%;background:var(--color-background-secondary);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--color-text-primary);flex-shrink:0}
+.seq-content{flex:1;color:var(--color-text-secondary)}
+.seq-arrow{color:var(--color-text-tertiary);font-size:10px}
+.price-tag{font-size:11px;font-weight:500;color:var(--color-text-primary);white-space:nowrap}
+</style>
+
+<div class="root">
+<div class="tabs">
+  <button class="tab on" onclick="sw('framework')">The framework</button>
+  <button class="tab" onclick="sw('playbooks')">Playbooks</button>
+  <button class="tab" onclick="sw('courses')">Courses</button>
+  <button class="tab" onclick="sw('sequence')">Release sequence</button>
+</div>
+
+<!-- FRAMEWORK -->
+<div class="view on" id="v-framework">
+  <div class="lbl">The S.A.N.E. framework — by Ian (DR.DULLU) Dullu</div>
+  <div class="note" style="margin-bottom:16px;margin-top:0">This is your proprietary operating system for African founders. Every playbook, course, audit, and newsletter issue maps to one of four phases. It becomes the intellectual DNA of the entire brand.</div>
+
+  <div class="fw-block">
+    <div class="fw-step">
+      <div class="fw-circle" style="background:#FAEEDA;border-color:#EF9F27">S</div>
+      <div class="fw-content">
+        <div class="fw-name">S — Scan <span class="badge b-flagship">Phase 1</span></div>
+        <div class="fw-verb">DIAGNOSTIC_LAYER</div>
+        <div class="fw-desc">Map everything that is currently running — processes, people, platforms, payments. Most African founders are operating blind. They cannot fix what they cannot see. Scanning reveals the real operational chassis, not the one they think they have.</div>
+        <div class="fw-output">Output: Gap Score + Operational Map + Pathology List</div>
+      </div>
+    </div>
+    <div class="connector">↓</div>
+    <div class="fw-step">
+      <div class="fw-circle" style="background:#FAECE7;border-color:#D85A30">A</div>
+      <div class="fw-content">
+        <div class="fw-name">A — Architect <span class="badge b-pb">Phase 2</span></div>
+        <div class="fw-verb">DESIGN_LAYER</div>
+        <div class="fw-desc">Design the sovereign infrastructure — decision trees, vocabulary systems, access control, async protocols. This is where the Architecture Memo is built. You are not optimising the existing chaos. You are designing a replacement chassis from first principles.</div>
+        <div class="fw-output">Output: Architecture Memo + Logic Trees + UBUNTU OS vocabulary</div>
+      </div>
+    </div>
+    <div class="connector">↓</div>
+    <div class="fw-step">
+      <div class="fw-circle" style="background:#E1F5EE;border-color:#1D9E75">N</div>
+      <div class="fw-content">
+        <div class="fw-name">N — Install <span class="badge b-co">Phase 3</span></div>
+        <div class="fw-verb">INSTALLATION_LAYER</div>
+        <div class="fw-desc">Install the designed systems into the live business. Code enforces behaviour — documents merely suggest it. This is where Astro frontends, Supabase backends, Daraja payment flows, and async delivery pipelines go live. The business stops running on the founder's memory and starts running on infrastructure.</div>
+        <div class="fw-output">Output: Running system, Daraja flows, client portal, automation stack</div>
+      </div>
+    </div>
+    <div class="connector">↓</div>
+    <div class="fw-step">
+      <div class="fw-circle" style="background:#EEEDFE;border-color:#7F77DD">E</div>
+      <div class="fw-content">
+        <div class="fw-name">E — Evolve <span class="badge b-new">Phase 4</span></div>
+        <div class="fw-verb">COMPOUNDING_LAYER</div>
+        <div class="fw-desc">The sovereign business now compounds. Monthly retainer reviews, Gap Score re-runs every 90 days, vocabulary audits as the team grows. This phase prevents regression — the single biggest failure mode of African businesses that "get good" and then drift back into chaos under growth pressure.</div>
+        <div class="fw-output">Output: Maintenance retainer, quarterly re-audit, 90-day Gap Score update</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lbl">The four sovereign pillars (within the framework)</div>
+  <div class="pillar-grid">
+    <div class="pillar">
+      <div class="pillar-code">PILLAR_01 / SCAN</div>
+      <div class="pillar-name">Systems pathology</div>
+      <div class="pillar-desc">The discipline of reading a business like a clinician reads a patient — identifying the root pathology, not the surface symptom. Delegation Deficit is never about trust. Semantic Decay is never about communication. Every problem has a structural cause.</div>
+      <div class="pillar-diag">Expressed in: Gap Scores, Architecture Memos, The Triage</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-code">PILLAR_02 / ARCHITECT</div>
+      <div class="pillar-name">Sovereign vocabulary</div>
+      <div class="pillar-desc">African businesses lose precision through borrowed language. The UBUNTU OS is a proprietary vocabulary system that gives every role, process, and decision a single unambiguous word. When a team shares vocabulary, information stops degrading at every handoff.</div>
+      <div class="pillar-diag">Expressed in: Logic Trees, vocabulary playbooks, Dispatch issues</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-code">PILLAR_03 / INSTALL</div>
+      <div class="pillar-name">Artisanal industrialism</div>
+      <div class="pillar-desc">The philosophy of building digital systems with the precision and cultural intentionality of traditional African craft. Not importing Western SaaS stacks whole. Building lean, Daraja-native, context-aware infrastructure that fits the actual operating environment.</div>
+      <div class="pillar-diag">Expressed in: System builds, Daraja integrations, Astro architecture</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-code">PILLAR_04 / EVOLVE</div>
+      <div class="pillar-name">Multi-generational scale</div>
+      <div class="pillar-desc">The explicit rejection of "next funding round" thinking. Sovereign infrastructure is built to outlast the founder, survive a key hire's departure, and compound in value over decades — not quarters. Every system is judged against this standard before it is installed.</div>
+      <div class="pillar-diag">Expressed in: Retainers, Vault, The Young African Founder community</div>
+    </div>
+  </div>
+
+  <div class="note">Every single product, article, and course maps to one phase of S.A.N.E. and one of the four pillars. This creates a coherent intellectual identity — not just a brand. When someone reads your work for 3 months, they should be able to explain the S.A.N.E. framework themselves. That is when you have built a school, not just a business.</div>
+</div>
+
+<!-- PLAYBOOKS -->
+<div class="view" id="v-playbooks">
+  <div class="lbl">Phase S — Scan (diagnostic playbooks)</div>
+
+  <div class="card" onclick="tog(this)">
+    <div class="card-head">
+      <div class="card-left">
+        <div class="card-num">PB-01 / SCAN</div>
+        <div class="card-title">The 48-Hour Business Scan <span class="badge b-pb">bestseller</span></div>
+        <div class="card-hook">A founder does this alone, in two days, with no consultant. The result is their first real Gap Score.</div>
+      </div>
+      <div class="card-right"><div class="card-price" style="color:#1D9E75">KES 1,499</div><div class="card-type">PDF playbook</div></div>
+    </div>
+    <div class="card-body">
+      <p>This is your entry-level product. It teaches founders to do what Ian does — diagnose their own business. The person who completes this playbook will immediately understand why the full audit at KES 8,999 is worth it, because they will have seen how deep the problems go.</p>
+      <div class="outline"><div class="outline-title">Contents (8 sections)</div><ul>
+        <li>What a Gap Score is and how to read it</li>
+        <li>The 5 Pathologies — self-diagnosis checklist</li>
+        <li>Mapping your actual process vs your assumed process</li>
+        <li>Identifying your Delegation Deficit score (1–10)</li>
+        <li>The Semantic Decay test — run it with your team in 20 minutes</li>
+        <li>The Sync Call Tax calculator — what your calendar costs you in KES</li>
+        <li>Your personal Gap Score template (fillable PDF)</li>
+        <li>What to do with your score — next steps for each pathology</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="card" onclick="tog(this)">
+    <div class="card-head">
+      <div class="card-left">
+        <div class="card-num">PB-02 / SCAN</div>
+        <div class="card-title">Why Your Business Breaks at 10 Clients</div>
+        <div class="card-hook">The exact operational fracture points that appear when a founder scales past manual capacity.</div>
+      </div>
+      <div class="card-right"><div class="card-price" style="color:#1D9E75">KES 999</div><div class="card-type">PDF playbook</div></div>
+    </div>
+    <div class="card-body">
+      <p>Most African founders experience a mysterious chaos point — somewhere between 8 and 15 clients, everything that worked stops working. This playbook explains exactly why that happens structurally, and what to install before you hit that wall.</p>
+      <div class="outline"><div class="outline-title">Contents (6 sections)</div><ul>
+        <li>The founder-as-CPU problem — why you are the bottleneck</li>
+        <li>The 10-client fracture point — a clinical breakdown</li>
+        <li>Manual vs infrastructure — what breaks first and why</li>
+        <li>The 3 systems every business must have before client 8</li>
+        <li>A pre-scale checklist — 12 questions before you take on new work</li>
+        <li>Case study: an anonymised Kenyan service business, before and after</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="lbl">Phase A — Architect (design playbooks)</div>
+
+  <div class="card" onclick="tog(this)">
+    <div class="card-head">
+      <div class="card-left">
+        <div class="card-num">PB-03 / ARCHITECT</div>
+        <div class="card-title">The Sovereign Vocabulary Kit <span class="badge b-flagship">flagship</span></div>
+        <div class="card-hook">Build the UBUNTU OS for your business — a living vocabulary that ends semantic decay.</div>
+      </div>
+      <div class="card-right"><div class="card-price" style="color:#BA7517">KES 1,999</div><div class="card-type">PDF + template</div></div>
+    </div>
+    <div class="card-body">
+      <p>This is your highest-value playbook. It introduces the UBUNTU OS concept — a proprietary vocabulary system for African businesses — and gives founders a template to build their own. When Ian runs a full audit, vocabulary installation is always part of the Architecture Memo. This playbook teaches founders to do it themselves first.</p>
+      <div class="outline"><div class="outline-title">Contents (7 sections)</div><ul>
+        <li>What Semantic Decay is and why it costs African businesses more than any other pathology</li>
+        <li>The UBUNTU OS — Ian's proprietary vocabulary framework explained</li>
+        <li>How to run a Vocabulary Audit with your team (90-minute workshop guide)</li>
+        <li>The 20 most dangerous generic words in African business — and their sovereign replacements</li>
+        <li>Building your own Vocabulary OS — a fillable Notion template included</li>
+        <li>How vocabulary connects to access control, onboarding, and client communication</li>
+        <li>Maintenance — how to keep the vocabulary alive as the team grows</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="card" onclick="tog(this)">
+    <div class="card-head">
+      <div class="card-left">
+        <div class="card-num">PB-04 / ARCHITECT</div>
+        <div class="card-title">Build Your First Logic Tree</div>
+        <div class="card-hook">Turn your most repeated decision into a tree that runs without you.</div>
+      </div>
+      <div class="card-right"><div class="card-price" style="color:#BA7517">KES 1,499</div><div class="card-type">PDF + template</div></div>
+    </div>
+    <div class="card-body">
+      <p>Logic Trees are the installation unit of sovereign infrastructure. This playbook teaches a founder to take their most time-consuming repeating decision — pricing a client, handling a complaint, onboarding a hire — and turn it into a documented tree that a team member or a system can execute without their involvement.</p>
+      <div class="outline"><div class="outline-title">Contents (5 sections)</div><ul>
+        <li>What a Logic Tree is — and why it is different from an SOP</li>
+        <li>The 3 decision types in every African business: pricing, delegation, escalation</li>
+        <li>How to map a decision tree from memory in 45 minutes</li>
+        <li>Turning the tree into enforceable infrastructure (Notion, Airtable, or code)</li>
+        <li>Two worked examples: a service business and an e-commerce operation</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="lbl">Phase N — Install (systems playbooks)</div>
+
+  <div class="card" onclick="tog(this)">
+    <div class="card-head">
+      <div class="card-left">
+        <div class="card-num">PB-05 / INSTALL</div>
+        <div class="card-title">The Async Business — Running Without Meetings</div>
+        <div class="card-hook">Eliminate the Sync Call Tax. A step-by-step guide to async operations for African founders.</div>
+      </div>
+      <div class="card-right"><div class="card-price" style="color:#534AB7">KES 1,499</div><div class="card-type">PDF playbook</div></div>
+    </div>
+    <div class="card-body">
+      <p>The Sync Call Tax is real and measurable. This playbook gives founders a concrete system to move their operations async — using living documents, Loom, milestone boards, and structured check-ins instead of meetings. Built specifically for East African teams where WhatsApp dominates and meeting culture is deeply embedded.</p>
+      <div class="outline"><div class="outline-title">Contents (6 sections)</div><ul>
+        <li>Calculating your Sync Call Tax — a real KES number</li>
+        <li>The 4 meeting types that can be eliminated immediately</li>
+        <li>The Living Document stack — what tools actually work in Kenya/East Africa</li>
+        <li>Moving your team off WhatsApp for decisions — a 3-week transition plan</li>
+        <li>The weekly async rhythm — what Monday to Friday looks like without calls</li>
+        <li>How to handle clients who demand calls — a script and a protocol</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="card" onclick="tog(this)">
+    <div class="card-head">
+      <div class="card-left">
+        <div class="card-num">PB-06 / INSTALL</div>
+        <div class="card-title">Daraja for Non-Developers <span class="badge b-new">unique</span></div>
+        <div class="card-hook">The only playbook explaining M-Pesa payment automation to non-technical African founders.</div>
+      </div>
+      <div class="card-right"><div class="card-price" style="color:#534AB7">KES 1,999</div><div class="card-type">PDF playbook</div></div>
+    </div>
+    <div class="card-body">
+      <p>Ian's deepest technical moat — Daraja API mastery — turned into a founder-facing education product. Most guides to Daraja are written by developers for developers. This one is written for the founder who needs to understand what Daraja can automate in their business, and how to brief a developer or use Make.com to build it without writing code.</p>
+      <div class="outline"><div class="outline-title">Contents (7 sections)</div><ul>
+        <li>What Daraja actually is — a plain-language explanation</li>
+        <li>The 6 M-Pesa flows every Kenyan business should automate</li>
+        <li>STK Push vs C2B vs B2C — when to use each</li>
+        <li>Building a payment-triggered automation with Make.com (no code)</li>
+        <li>How to brief a developer on a Daraja integration — a template brief</li>
+        <li>Real cost comparison: manual M-Pesa vs automated Daraja pipeline</li>
+        <li>Case study: a service business collecting 200+ payments/month without touching a phone</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="lbl">Phase E — Evolve (scale playbooks)</div>
+
+  <div class="card" onclick="tog(this)">
+    <div class="card-head">
+      <div class="card-left">
+        <div class="card-num">PB-07 / EVOLVE</div>
+        <div class="card-title">The 90-Day Re-Audit</div>
+        <div class="card-hook">How to run your own quarterly infrastructure check before your business regresses.</div>
+      </div>
+      <div class="card-right"><div class="card-price" style="color:#0F6E56">KES 999</div><div class="card-type">PDF playbook</div></div>
+    </div>
+    <div class="card-body">
+      <p>Growth creates new pathologies. A business that was healthy at 5 clients develops new Delegation Deficits at 20. This playbook is the maintenance manual — a quarterly self-audit framework that any founder can run alone in half a day to catch regression before it becomes a crisis.</p>
+      <div class="outline"><div class="outline-title">Contents (5 sections)</div><ul>
+        <li>Why sovereign infrastructure regresses — the 4 growth triggers</li>
+        <li>The 90-Day Re-Audit protocol — a 3-hour workshop you run alone</li>
+        <li>Re-scoring your Gap Score — how to compare against your baseline</li>
+        <li>The 10 early warning signals of a regression event</li>
+        <li>When to call in an external audit vs fix it yourself</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="card" onclick="tog(this)">
+    <div class="card-head">
+      <div class="card-left">
+        <div class="card-num">PB-08 / BUNDLE</div>
+        <div class="card-title">The Sovereign Founder Stack <span class="badge b-flagship">bundle</span></div>
+        <div class="card-hook">PB-01 + PB-03 + PB-05 — the three highest-leverage playbooks in one purchase.</div>
+      </div>
+      <div class="card-right"><div class="card-price" style="color:#D85A30">KES 3,500</div><div class="card-type">3-playbook bundle</div></div>
+    </div>
+    <div class="card-body">
+      <p>The anchor product on the shop page. Combining the scan, vocabulary, and async playbooks into one bundle — the three actions that produce the fastest operational transformation. Individual value: KES 4,997. Bundle saves KES 1,497. Position this above the individual products on the shop page.</p>
+      <ul>
+        <li>PB-01: The 48-Hour Business Scan (KES 1,499)</li>
+        <li>PB-03: The Sovereign Vocabulary Kit (KES 1,999)</li>
+        <li>PB-05: The Async Business (KES 1,499)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- COURSES -->
+<div class="view" id="v-courses">
+  <div class="lbl">Flagship course — S.A.N.E. core curriculum</div>
+
+  <div class="card" onclick="tog(this)">
+    <div class="card-head">
+      <div class="card-left">
+        <div class="card-num">COURSE-01 / FLAGSHIP</div>
+        <div class="card-title">The Sovereign Operator <span class="badge b-flagship">flagship course</span></div>
+        <div class="card-hook">The complete S.A.N.E. framework — from Gap Score to running infrastructure — in 6 weeks.</div>
+      </div>
+      <div class="card-right"><div class="card-price" style="color:#D85A30">KES 12,000</div><div class="card-type">6-week self-paced</div></div>
+    </div>
+    <div class="card-body">
+      <p>This is the capstone product. It takes a founder through all four phases of S.A.N.E. — scan, architect, install, evolve — with video lessons, worksheets, and a private community. Completing it is the equivalent of a light-touch audit run by the founder themselves, guided by Ian's methodology. The flagship course is also the proof asset that justifies the full audit price — "I did the course and still needed Ian's eyes" is the upgrade trigger.</p>
+      <div class="outline"><div class="outline-title">6-week curriculum</div><ul>
+        <li>Week 1 (Scan): Running your first Gap Score — live workshop</li>
+        <li>Week 2 (Scan): Pathology mapping — the 5 diseases and how to locate them</li>
+        <li>Week 3 (Architect): Building your Vocabulary OS + first Logic Tree</li>
+        <li>Week 4 (Install): Async operations — the full transition playbook</li>
+        <li>Week 5 (Install): Payment infrastructure — Daraja, automations, client portals</li>
+        <li>Week 6 (Evolve): The 90-day maintenance protocol + graduation Gap Score</li>
+      </ul></div>
+      <p style="margin-top:8px">Format: 3 video lessons per week (15–20 min each), one worksheet, one community thread prompt. Hosted on Gumroad or a simple Supabase-gated page. No live sessions — fully async, fully sovereign.</p>
+    </div>
+  </div>
+
+  <div class="lbl">Specialist courses (phase-specific)</div>
+
+  <div class="card" onclick="tog(this)">
+    <div class="card-head">
+      <div class="card-left">
+        <div class="card-num">COURSE-02 / SCAN</div>
+        <div class="card-title">Gap Score Certification</div>
+        <div class="card-hook">Become certified to run Gap Score diagnostics inside your own business or for clients.</div>
+      </div>
+      <div class="card-right"><div class="card-price" style="color:#BA7517">KES 8,000</div><div class="card-type">4-week + certificate</div></div>
+    </div>
+    <div class="card-body">
+      <p>This course has a dual market: founders who want to deeply understand their own operations, and consultants or operators who want to offer Gap Score diagnostics to their own clients. Completing the course earns a "DR.DULLU Certified Gap Score Analyst" credential. This builds a network of practitioners who carry the brand into new markets without Ian's involvement.</p>
+      <div class="outline"><div class="outline-title">4-week curriculum</div><ul>
+        <li>Week 1: The Gap Score methodology — full technical breakdown</li>
+        <li>Week 2: Running a live scan — 3 practice businesses (case studies)</li>
+        <li>Week 3: Scoring and presenting findings — the memo format</li>
+        <li>Week 4: Final assessment — submit a real Gap Score for Ian's review</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="card" onclick="tog(this)">
+    <div class="card-head">
+      <div class="card-left">
+        <div class="card-num">COURSE-03 / INSTALL</div>
+        <div class="card-title">Build With Daraja — Zero to Automated Payments</div>
+        <div class="card-hook">The only East Africa-specific course on building payment automation with M-Pesa and Make.com.</div>
+      </div>
+      <div class="card-right"><div class="card-price" style="color:#534AB7">KES 9,500</div><div class="card-type">3-week technical</div></div>
+    </div>
+    <div class="card-body">
+      <p>Ian's deepest technical moat turned into a course. This is an enormous gap in the market — there is no quality Daraja course for non-developer founders or junior developers. It becomes a category-defining product and positions Ian as the authority on East African payment infrastructure. Demand extends beyond Kenya to Uganda, Tanzania, and Rwanda.</p>
+      <div class="outline"><div class="outline-title">3-week curriculum</div><ul>
+        <li>Week 1: Daraja architecture — what it is, what it can do, what it cannot</li>
+        <li>Week 2: Building the 3 core flows — STK Push, payment confirmation, B2C payout</li>
+        <li>Week 3: Full pipeline — payment → Supabase → email → client portal (no code via Make.com)</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="card" onclick="tog(this)">
+    <div class="card-head">
+      <div class="card-left">
+        <div class="card-num">COURSE-04 / EVOLVE</div>
+        <div class="card-title">The African Brand as Infrastructure</div>
+        <div class="card-hook">Why brand is not marketing — it is the sovereign identity layer of a multi-generational business.</div>
+      </div>
+      <div class="card-right"><div class="card-price" style="color:#0F6E56">KES 6,500</div><div class="card-type">2-week conceptual</div></div>
+    </div>
+    <div class="card-body">
+      <p>This is Ian's most philosophical course — and the one that will build the deepest loyalty in the Young African Founder community. It addresses the identity crisis at the heart of African brand building: the temptation to mimic Western frameworks, the undervaluation of cultural capital, and the practical steps to building a brand that compounds in meaning over decades, not just converts in the short term. Draws on Kitenge Treasures as a live case study.</p>
+      <div class="outline"><div class="outline-title">2-week curriculum</div><ul>
+        <li>Week 1: What brand actually is — identity vs aesthetics vs marketing</li>
+        <li>Week 1: African design philosophy as competitive moat — Akan, Kuba, Adinkra as frameworks</li>
+        <li>Week 2: Building the brand infrastructure layer — language, visuals, behaviour</li>
+        <li>Week 2: Case study — Kitenge Treasures + DR.DULLU as living examples</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="met"><div class="met-l">Total playbook catalog value</div><div class="met-v">KES 12,493</div></div>
+    <div class="met"><div class="met-l">Total course catalog value</div><div class="met-v">KES 36,000</div></div>
+    <div class="met"><div class="met-l">Combined IP value</div><div class="met-v">KES 48,493</div></div>
+  </div>
+</div>
+
+<!-- RELEASE SEQUENCE -->
+<div class="view" id="v-sequence">
+  <div class="lbl">Publication order — 12-week release calendar</div>
+  <div class="note" style="margin-top:0;margin-bottom:14px">Release one product every 10 days. Never launch two at once. Each product is announced via The Dispatch 5 days before launch, then on LinkedIn on launch day. Each new product cross-sells the previous one.</div>
+
+  <div class="seq-row"><span class="seq-num">1</span><span class="seq-content"><strong style="font-size:12px;color:var(--color-text-primary)">Week 1–2:</strong> PB-02 "Why Your Business Breaks at 10 Clients" — lowest price, highest relatability. First Dispatch issue promotes it. Drive 40+ sales before anything else launches.</span><span class="price-tag">KES 999</span></div>
+  <div class="seq-row"><span class="seq-num">2</span><span class="seq-content"><strong style="font-size:12px;color:var(--color-text-primary)">Week 3–4:</strong> PB-01 "The 48-Hour Business Scan" — builds on PB-02 naturally ("now that you know it breaks, here's how to see exactly where"). Cross-sell PB-02 on the purchase confirmation page.</span><span class="price-tag">KES 1,499</span></div>
+  <div class="seq-row"><span class="seq-num">3</span><span class="seq-content"><strong style="font-size:12px;color:var(--color-text-primary)">Week 5–6:</strong> PB-03 "Sovereign Vocabulary Kit" — the flagship playbook. Deserves its own Dispatch issue. Announce UBUNTU OS publicly for the first time. This generates the most organic sharing.</span><span class="price-tag">KES 1,999</span></div>
+  <div class="seq-row"><span class="seq-num">4</span><span class="seq-content"><strong style="font-size:12px;color:var(--color-text-primary)">Week 6:</strong> Launch "Sovereign Founder Stack" bundle immediately after PB-03 goes live. Now the bundle has 3 strong products and a logical reason to exist. Announce in the same Dispatch issue.</span><span class="price-tag">KES 3,500</span></div>
+  <div class="seq-row"><span class="seq-num">5</span><span class="seq-content"><strong style="font-size:12px;color:var(--color-text-primary)">Week 7–8:</strong> COURSE-04 "The African Brand as Infrastructure" — the most shareable course. Lower price, strong community appeal. Draws in Kitenge Treasures audience. Opens course revenue stream.</span><span class="price-tag">KES 6,500</span></div>
+  <div class="seq-row"><span class="seq-num">6</span><span class="seq-content"><strong style="font-size:12px;color:var(--color-text-primary)">Week 8–9:</strong> PB-05 "The Async Business" + PB-06 "Daraja for Non-Developers" — launch together as a "Systems Week." Builds the Install phase credibility before the technical course launches.</span><span class="price-tag">KES 1,499 / 1,999</span></div>
+  <div class="seq-row"><span class="seq-num">7</span><span class="seq-content"><strong style="font-size:12px;color:var(--color-text-primary)">Week 10–11:</strong> COURSE-03 "Build With Daraja" — the most technically unique product. By this point the audience trusts Ian's authority. This course's uniqueness generates press attention and LinkedIn virality.</span><span class="price-tag">KES 9,500</span></div>
+  <div class="seq-row"><span class="seq-num">8</span><span class="seq-content"><strong style="font-size:12px;color:var(--color-text-primary)">Week 11–12:</strong> COURSE-01 "The Sovereign Operator" — the flagship course. All previous products have been a funnel toward this. Announce it as the graduation of the first 12 weeks. Launch with a founding cohort discount: KES 9,000 for first 30 students.</span><span class="price-tag">KES 12,000</span></div>
+  <div class="seq-row"><span class="seq-num">9</span><span class="seq-content"><strong style="font-size:12px;color:var(--color-text-primary)">Month 4+:</strong> COURSE-02 "Gap Score Certification" — held back intentionally. Release only after the Sovereign Operator has its first 50 graduates. The certification becomes a credential worth having because there is already a community around the methodology.</span><span class="price-tag">KES 8,000</span></div>
+
+  <div class="note" style="margin-top:14px">The S.A.N.E. framework is the connective tissue. A founder who buys PB-02 sees the scan phase. They buy PB-03 and learn the architect phase. They take the Sovereign Operator course and get all four phases. They apply for the full audit and Ian delivers it. Every product is a step deeper into the same intellectual system — which is yours alone.</div>
+</div>
+
+</div>
+<script>
+function sw(id){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));event.target.classList.add('on');document.getElementById('v-'+id).classList.add('on')}
+function tog(el){const b=el.querySelector('.card-body');b.classList.toggle('open')}
+</script>

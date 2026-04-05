@@ -1,0 +1,389 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.root{padding:1.5rem 0;font-family:var(--font-sans)}
+.week-tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.wtab{font-size:12px;padding:5px 14px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);cursor:pointer;color:var(--color-text-secondary);background:transparent;transition:all .15s}
+.wtab.on{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)}
+.view{display:none}.view.on{display:block}
+.page-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.pg{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;cursor:pointer;transition:border-color .15s}
+.pg:hover{border-color:var(--color-border-secondary)}
+.pg-head{padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.pg-url{font-size:10px;color:var(--color-text-tertiary);font-family:var(--font-mono);margin-bottom:4px}
+.pg-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.pg-role{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.pg-body{padding:10px 14px}
+.section-row{display:flex;align-items:baseline;gap:8px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.section-row:last-child{border-bottom:none}
+.sec-num{font-size:10px;color:var(--color-text-tertiary);width:18px;flex-shrink:0}
+.sec-name{font-size:12px;color:var(--color-text-primary);flex:1}
+.sec-cta{font-size:10px;padding:2px 7px;border-radius:10px;flex-shrink:0}
+.cta-rev{background:var(--color-background-success);color:var(--color-text-success)}
+.cta-cap{background:var(--color-background-info);color:var(--color-text-info)}
+.cta-warm{background:var(--color-background-warning);color:var(--color-text-warning)}
+.cta-none{background:var(--color-background-secondary);color:var(--color-text-tertiary)}
+.flow-arrow{text-align:center;font-size:18px;color:var(--color-text-tertiary);margin:6px 0}
+.auto-block{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:8px}
+.auto-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.auto-title{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.auto-tag{font-size:10px;padding:2px 8px;border-radius:10px}
+.tag-make{background:#EEEDFE;color:#3C3489}
+.tag-zap{background:#FAEEDA;color:#633806}
+.tag-astro{background:#E1F5EE;color:#085041}
+.tag-sub{background:#E6F1FB;color:#0C447C}
+.auto-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.auto-trigger{font-size:11px;color:var(--color-text-tertiary);margin-top:4px;font-family:var(--font-mono)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.met{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.met-l{font-size:11px;color:var(--color-text-tertiary);margin-bottom:3px}
+.met-v{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.lbl{font-size:11px;font-weight:500;color:var(--color-text-tertiary);letter-spacing:.06em;text-transform:uppercase;margin:16px 0 8px}
+.task-row{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px}
+.task-row:last-child{border-bottom:none}
+.task-day{width:48px;flex-shrink:0;font-weight:500;color:var(--color-text-primary)}
+.task-desc{flex:1;color:var(--color-text-secondary);line-height:1.5}
+.task-rev{width:72px;text-align:right;color:var(--color-text-primary);font-weight:500;flex-shrink:0}
+.badge-s{font-size:10px;padding:1px 6px;border-radius:8px;margin-left:6px;vertical-align:middle}
+.bs-new{background:var(--color-background-success);color:var(--color-text-success)}
+.bs-auto{background:#EEEDFE;color:#3C3489}
+.note-box{border-left:2px solid var(--color-border-secondary);padding:8px 12px;font-size:12px;color:var(--color-text-secondary);margin-top:8px;border-radius:0}
+.rev-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px}
+.rev-row:last-child{border-bottom:none}
+.rev-src{color:var(--color-text-secondary)}
+.rev-amt{font-weight:500;color:var(--color-text-primary)}
+.rev-type{font-size:10px;color:var(--color-text-tertiary);margin-left:6px}
+.total-row{display:flex;justify-content:space-between;padding:10px 0 4px;font-size:14px;font-weight:500;margin-top:4px}
+</style>
+
+<div class="root">
+<div class="week-tabs">
+  <button class="wtab on" onclick="sw('overview')">Site map</button>
+  <button class="wtab" onclick="sw('w1')">Week 1</button>
+  <button class="wtab" onclick="sw('w2')">Week 2</button>
+  <button class="wtab" onclick="sw('w3')">Week 3</button>
+  <button class="wtab" onclick="sw('w4')">Week 4</button>
+  <button class="wtab" onclick="sw('revenue')">Revenue model</button>
+</div>
+
+<!-- SITE MAP -->
+<div class="view on" id="v-overview">
+  <div class="lbl">Command centre</div>
+  <div class="page-grid" style="grid-template-columns:1fr">
+    <div class="pg">
+      <div class="pg-head">
+        <div class="pg-url">dullugroup.co.ke</div>
+        <div class="pg-name">Dullu Group — Command Centre</div>
+        <div class="pg-role">Master conversion hub. Every visitor routed to the right wing.</div>
+      </div>
+      <div class="pg-body">
+        <div class="section-row"><span class="sec-num">01</span><span class="sec-name">Hero — "Your business has a gap score" + dual CTA</span><span class="sec-cta cta-rev">KES 8,999 audit</span></div>
+        <div class="section-row"><span class="sec-num">02</span><span class="sec-name">Live revenue ticker — "X founders audited this month"</span><span class="sec-cta cta-warm">social proof</span></div>
+        <div class="section-row"><span class="sec-num">03</span><span class="sec-name">Three wings explained with outcome-first copy</span><span class="sec-cta cta-none">navigate</span></div>
+        <div class="section-row"><span class="sec-num">04</span><span class="sec-name">Newsletter signup — "Get the weekly Dispatch"</span><span class="sec-cta cta-cap">capture</span></div>
+        <div class="section-row"><span class="sec-num">05</span><span class="sec-name">3 anonymised audit case studies (before/after gap score)</span><span class="sec-cta cta-warm">proof</span></div>
+        <div class="section-row"><span class="sec-num">06</span><span class="sec-name">Founder Vault CTA — KES 500/mo</span><span class="sec-cta cta-rev">recurring</span></div>
+        <div class="section-row"><span class="sec-num">07</span><span class="sec-name">Footer — estate links + legal</span><span class="sec-cta cta-none">nav</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lbl">Media wing — young african founder</div>
+  <div class="page-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="pg">
+      <div class="pg-head">
+        <div class="pg-url">media.dullugroup.co.ke</div>
+        <div class="pg-name">Hub homepage</div>
+        <div class="pg-role">Audience entry. Capture + convert.</div>
+      </div>
+      <div class="pg-body">
+        <div class="section-row"><span class="sec-num">01</span><span class="sec-name">Hero — newsletter signup above fold</span><span class="sec-cta cta-cap">capture</span></div>
+        <div class="section-row"><span class="sec-num">02</span><span class="sec-name">3 latest Synthesis articles</span><span class="sec-cta cta-none">content</span></div>
+        <div class="section-row"><span class="sec-num">03</span><span class="sec-name">Founder Vault signup — KES 500/mo</span><span class="sec-cta cta-rev">recurring</span></div>
+        <div class="section-row"><span class="sec-num">04</span><span class="sec-name">Featured playbook of the week</span><span class="sec-cta cta-rev">KES 999+</span></div>
+        <div class="section-row"><span class="sec-num">05</span><span class="sec-name">YouTube embed — latest video</span><span class="sec-cta cta-none">content</span></div>
+        <div class="section-row"><span class="sec-num">06</span><span class="sec-name">Network apply CTA</span><span class="sec-cta cta-cap">qualify</span></div>
+      </div>
+    </div>
+    <div class="pg">
+      <div class="pg-head">
+        <div class="pg-url">media.../dispatch</div>
+        <div class="pg-name">The Dispatch archive</div>
+        <div class="pg-role">Newsletter back-issues. SEO + proof.</div>
+      </div>
+      <div class="pg-body">
+        <div class="section-row"><span class="sec-num">01</span><span class="sec-name">Gated — subscribe to read full issues</span><span class="sec-cta cta-cap">capture</span></div>
+        <div class="section-row"><span class="sec-num">02</span><span class="sec-name">Issue list with preview headlines</span><span class="sec-cta cta-none">browse</span></div>
+        <div class="section-row"><span class="sec-num">03</span><span class="sec-name">Each issue ends with one paid CTA</span><span class="sec-cta cta-rev">convert</span></div>
+      </div>
+    </div>
+    <div class="pg">
+      <div class="pg-head">
+        <div class="pg-url">media.../vault</div>
+        <div class="pg-name">Founder Vault</div>
+        <div class="pg-role">KES 500/mo recurring membership.</div>
+      </div>
+      <div class="pg-body">
+        <div class="section-row"><span class="sec-num">01</span><span class="sec-name">What's inside — monthly pack contents</span><span class="sec-cta cta-warm">proof</span></div>
+        <div class="section-row"><span class="sec-num">02</span><span class="sec-name">Founding member rate — KES 300/mo</span><span class="sec-cta cta-rev">urgency</span></div>
+        <div class="section-row"><span class="sec-num">03</span><span class="sec-name">M-Pesa + Stripe checkout</span><span class="sec-cta cta-rev">purchase</span></div>
+        <div class="section-row"><span class="sec-num">04</span><span class="sec-name">Annual option — KES 5,000 (save 2 months)</span><span class="sec-cta cta-rev">cashflow</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lbl">Strategy wing — dr.dullu</div>
+  <div class="page-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="pg">
+      <div class="pg-head">
+        <div class="pg-url">strategy.dullugroup.co.ke</div>
+        <div class="pg-name">Strategy sanctuary</div>
+        <div class="pg-role">Diagnostic funnel. KES 2,999 → 8,999.</div>
+      </div>
+      <div class="pg-body">
+        <div class="section-row"><span class="sec-num">01</span><span class="sec-name">Hero — "Diagnosis before prescription"</span><span class="sec-cta cta-none">context</span></div>
+        <div class="section-row"><span class="sec-num">02</span><span class="sec-name">The Triage — KES 2,999 mini audit</span><span class="sec-cta cta-rev">new tier</span></div>
+        <div class="section-row"><span class="sec-num">03</span><span class="sec-name">Full Infrastructure Audit — KES 8,999</span><span class="sec-cta cta-rev">flagship</span></div>
+        <div class="section-row"><span class="sec-num">04</span><span class="sec-name">Logic Tree Installation — KES 15,000</span><span class="sec-cta cta-rev">upsell</span></div>
+        <div class="section-row"><span class="sec-num">05</span><span class="sec-name">3 sample Architecture Memos (PDF)</span><span class="sec-cta cta-warm">proof</span></div>
+        <div class="section-row"><span class="sec-num">06</span><span class="sec-name">5 Pathologies diagnostic (existing — keep)</span><span class="sec-cta cta-warm">educate</span></div>
+      </div>
+    </div>
+    <div class="pg">
+      <div class="pg-head">
+        <div class="pg-url">strategy.../triage</div>
+        <div class="pg-name">The Triage</div>
+        <div class="pg-role">Mini audit. KES 2,999. 24h delivery.</div>
+      </div>
+      <div class="pg-body">
+        <div class="section-row"><span class="sec-num">01</span><span class="sec-name">3-question diagnostic form</span><span class="sec-cta cta-none">qualify</span></div>
+        <div class="section-row"><span class="sec-num">02</span><span class="sec-name">M-Pesa STK payment gate</span><span class="sec-cta cta-rev">purchase</span></div>
+        <div class="section-row"><span class="sec-num">03</span><span class="sec-name">Auto-deliver one-page Gap Score via email</span><span class="sec-cta cta-none">deliver</span></div>
+        <div class="section-row"><span class="sec-num">04</span><span class="sec-name">Upsell CTA to full audit in the delivery email</span><span class="sec-cta cta-rev">upsell</span></div>
+      </div>
+    </div>
+    <div class="pg">
+      <div class="pg-head">
+        <div class="pg-url">strategy.../builds</div>
+        <div class="pg-name">System builds</div>
+        <div class="pg-role">3 fixed packages. From KES 85k.</div>
+      </div>
+      <div class="pg-body">
+        <div class="section-row"><span class="sec-num">01</span><span class="sec-name">Starter — KES 85,000 (scope + deliverables)</span><span class="sec-cta cta-rev">package</span></div>
+        <div class="section-row"><span class="sec-num">02</span><span class="sec-name">Standard — KES 130,000</span><span class="sec-cta cta-rev">package</span></div>
+        <div class="section-row"><span class="sec-num">03</span><span class="sec-name">Sovereign — KES 200,000</span><span class="sec-cta cta-rev">package</span></div>
+        <div class="section-row"><span class="sec-num">04</span><span class="sec-name">Maintenance retainer — KES 8,000/mo</span><span class="sec-cta cta-rev">recurring</span></div>
+        <div class="section-row"><span class="sec-num">05</span><span class="sec-name">2–3 completed build case studies</span><span class="sec-cta cta-warm">proof</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lbl">Shop + vault</div>
+  <div class="page-grid" style="grid-template-columns:repeat(2,1fr)">
+    <div class="pg">
+      <div class="pg-head">
+        <div class="pg-url">shop.dullugroup.co.ke</div>
+        <div class="pg-name">Sovereign shop</div>
+        <div class="pg-role">Renamed playbooks + bundle offer.</div>
+      </div>
+      <div class="pg-body">
+        <div class="section-row"><span class="sec-num">01</span><span class="sec-name">"Sovereign Founder Stack" bundle — KES 3,500</span><span class="sec-cta cta-rev">anchor</span></div>
+        <div class="section-row"><span class="sec-num">02</span><span class="sec-name">9 renamed playbooks with outcome copy</span><span class="sec-cta cta-rev">KES 999–1,999</span></div>
+        <div class="section-row"><span class="sec-num">03</span><span class="sec-name">Business Process Mapper (free tool)</span><span class="sec-cta cta-cap">lead magnet</span></div>
+        <div class="section-row"><span class="sec-num">04</span><span class="sec-name">Post-purchase upsell — Founder Vault</span><span class="sec-cta cta-rev">upsell</span></div>
+      </div>
+    </div>
+    <div class="pg">
+      <div class="pg-head">
+        <div class="pg-url">vault.dullugroup.co.ke</div>
+        <div class="pg-name">Client vault</div>
+        <div class="pg-role">Paid client portal. Magic link access.</div>
+      </div>
+      <div class="pg-body">
+        <div class="section-row"><span class="sec-num">01</span><span class="sec-name">Architecture Memo — living document</span><span class="sec-cta cta-none">deliver</span></div>
+        <div class="section-row"><span class="sec-num">02</span><span class="sec-name">Live Gap Score tracker</span><span class="sec-cta cta-none">retain</span></div>
+        <div class="section-row"><span class="sec-num">03</span><span class="sec-name">Milestone + remediation board</span><span class="sec-cta cta-none">retain</span></div>
+        <div class="section-row"><span class="sec-num">04</span><span class="sec-name">Retainer upsell CTA (post-build)</span><span class="sec-cta cta-rev">recurring</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WEEK 1 -->
+<div class="view" id="v-w1">
+  <div class="metrics">
+    <div class="met"><div class="met-l">Week 1 revenue target</div><div class="met-v">KES 18k</div></div>
+    <div class="met"><div class="met-l">Primary goal</div><div class="met-v">Capture</div></div>
+    <div class="met"><div class="met-l">Key deliverable</div><div class="met-v">Newsletter live</div></div>
+  </div>
+  <div class="lbl">Daily task list</div>
+  <div class="task-row"><span class="task-day">Day 1</span><span class="task-desc">Set up Beehiiv account. Configure domain (dispatch.dullugroup.co.ke). Design welcome email sequence (3 emails).<span class="badge-s bs-auto">auto</span></span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 1</span><span class="task-desc">Add newsletter embed to media hub homepage — above fold, before any other content. Single field: email only.</span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 2</span><span class="task-desc">Rename all 9 shop playbooks with outcome language. Write 3–5 lines of copy per product. Create "Sovereign Founder Stack" bundle at KES 3,500.<span class="badge-s bs-new">new rev</span></span><span class="task-rev">+KES 7k</span></div>
+  <div class="task-row"><span class="task-day">Day 2</span><span class="task-desc">Add Business Process Mapper as free lead magnet — gated behind email. Drives newsletter subs from shop traffic.</span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 3</span><span class="task-desc">Send Issue 01 of The Dispatch to existing contacts (LinkedIn connections, WhatsApp list). CTA: one playbook purchase.</span><span class="task-rev">+KES 5k</span></div>
+  <div class="task-row"><span class="task-day">Day 3</span><span class="task-desc">Set up Make.com automation: new Beehiiv subscriber → tag by source → trigger welcome sequence.<span class="badge-s bs-auto">auto</span></span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 4</span><span class="task-desc">Add "Live audit counter" to dullugroup.co.ke hero — pulls from a Supabase counter. Manually set to current real number.</span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 4</span><span class="task-desc">Add 3 anonymised audit testimonials to strategy page. Even text quotes raise conversion significantly.</span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 5</span><span class="task-desc">Post to LinkedIn: "I'm opening 3 audit slots this week at KES 8,999." Link to strategy page. Personalised DM to 10 warm contacts.<span class="badge-s bs-new">new rev</span></span><span class="task-rev">+KES 9k</span></div>
+  <div class="task-row"><span class="task-day">Day 6</span><span class="task-desc">Review welcome email open rates. Adjust subject lines. A/B test two versions of the newsletter hero signup copy.</span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 7</span><span class="task-desc">Week 1 review: count subscribers, sales, audit inquiries. Set baseline for Week 2 targets.</span><span class="task-rev">—</span></div>
+  <div class="lbl">Automations to build this week</div>
+  <div class="auto-block">
+    <div class="auto-head"><span class="auto-title">Welcome sequence (3 emails)</span><span class="auto-tag tag-sub">Beehiiv</span></div>
+    <div class="auto-desc">Email 1 (instant): "Here's what you get." Overview of The Dispatch + link to best Synthesis article. Email 2 (day 2): Featured playbook — one product, outcome copy, buy link. Email 3 (day 5): "Your business has a gap score" — soft pitch to The Triage at KES 2,999.</div>
+    <div class="auto-trigger">Trigger: new subscriber → sequence starts immediately</div>
+  </div>
+  <div class="auto-block">
+    <div class="auto-head"><span class="auto-title">Shop purchase → Vault upsell</span><span class="auto-tag tag-make">Make.com</span></div>
+    <div class="auto-desc">When a playbook is purchased, wait 30 minutes, then send one email: "You just bought the framework. The Founder Vault gives you a new one every month for KES 500." Include Vault signup link.</div>
+    <div class="auto-trigger">Trigger: Daraja/Stripe payment confirmed → 30 min delay → email</div>
+  </div>
+</div>
+
+<!-- WEEK 2 -->
+<div class="view" id="v-w2">
+  <div class="metrics">
+    <div class="met"><div class="met-l">Week 2 revenue target</div><div class="met-v">KES 35k</div></div>
+    <div class="met"><div class="met-l">Primary goal</div><div class="met-v">First recurring</div></div>
+    <div class="met"><div class="met-l">Key deliverable</div><div class="met-v">Vault live</div></div>
+  </div>
+  <div class="lbl">Daily task list</div>
+  <div class="task-row"><span class="task-day">Day 8</span><span class="task-desc">Build Founder Vault page at media.dullugroup.co.ke/vault. List monthly deliverables. Add M-Pesa + Stripe checkout. Founding rate: KES 300/mo, locked for life.<span class="badge-s bs-new">new rev</span></span><span class="task-rev">+KES 15k</span></div>
+  <div class="task-row"><span class="task-day">Day 8</span><span class="task-desc">Set up Supabase members table. On payment confirmation, insert member record + send magic link to a private Notion/Telegram channel.</span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 9</span><span class="task-desc">Announce Vault publicly on LinkedIn + Instagram. "20 founding slots at KES 300/mo. Closes when full." Post the specific deliverables list.</span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 9</span><span class="task-desc">Build The Triage page at strategy.dullugroup.co.ke/triage. 3-question form, M-Pesa payment, email delivery. No meeting required.<span class="badge-s bs-new">new rev</span></span><span class="task-rev">+KES 9k</span></div>
+  <div class="task-row"><span class="task-day">Day 10</span><span class="task-desc">Send Issue 02 of The Dispatch. Theme: "The Delegation Deficit." CTA: The Triage at KES 2,999.</span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 10</span><span class="task-desc">Add "The Triage" as a visible tier on the strategy page — between the free 5 Pathologies content and the full KES 8,999 audit.</span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 11</span><span class="task-desc">Deliver Month 1 Vault resource pack (framework doc + community channel link) to all founding members. Manually for now.</span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 12</span><span class="task-desc">Build 3 fixed system build packages on strategy.../builds. Starter / Standard / Sovereign with full deliverables list. Add maintenance retainer as a post-build option.</span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 13</span><span class="task-desc">Add post-build retainer upsell to Client Vault — visible to every client after milestone 3 is complete.</span><span class="task-rev">+KES 8k</span></div>
+  <div class="task-row"><span class="task-day">Day 14</span><span class="task-desc">Week 2 review: Vault member count, Triage purchases, audit pipeline, newsletter growth rate.</span><span class="task-rev">—</span></div>
+  <div class="lbl">Automations to build this week</div>
+  <div class="auto-block">
+    <div class="auto-head"><span class="auto-title">Vault payment → member onboarding</span><span class="auto-tag tag-make">Make.com</span></div>
+    <div class="auto-desc">Daraja STK confirmed → Supabase insert (member row, status: active, joined_at, plan: founding) → send welcome email with community channel link + first resource PDF. Zero manual steps.</div>
+    <div class="auto-trigger">Trigger: M-Pesa webhook → Make scenario → Supabase + email</div>
+  </div>
+  <div class="auto-block">
+    <div class="auto-head"><span class="auto-title">Triage form → Gap Score delivery</span><span class="auto-tag tag-make">Make.com</span></div>
+    <div class="auto-desc">Form submitted + payment confirmed → answers stored in Supabase → Make triggers a Claude API call with the 3 answers as input → Gap Score PDF generated → emailed to client within 2 hours automatically. Ian reviews and adds a personalised note before final send.</div>
+    <div class="auto-trigger">Trigger: Triage payment → 2h → AI-assisted Gap Score → email</div>
+  </div>
+  <div class="auto-block">
+    <div class="auto-head"><span class="auto-title">Monthly Vault renewal reminder</span><span class="auto-tag tag-sub">Beehiiv</span></div>
+    <div class="auto-desc">3 days before each member's renewal date: send a "Here's what's coming next month" preview email. Reduces churn by showing future value before the charge hits.</div>
+    <div class="auto-trigger">Trigger: member.renewal_date - 3 days → preview email</div>
+  </div>
+</div>
+
+<!-- WEEK 3 -->
+<div class="view" id="v-w3">
+  <div class="metrics">
+    <div class="met"><div class="met-l">Week 3 revenue target</div><div class="met-v">KES 55k</div></div>
+    <div class="met"><div class="met-l">Primary goal</div><div class="met-v">Proof + trust</div></div>
+    <div class="met"><div class="met-l">Key deliverable</div><div class="met-v">Case studies live</div></div>
+  </div>
+  <div class="lbl">Daily task list</div>
+  <div class="task-row"><span class="task-day">Day 15</span><span class="task-desc">Write 3 anonymised audit case studies. Format: sector, gap score before, top 3 findings, gap score after 30 days. Publish on strategy page as PDFs + HTML previews.</span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 15</span><span class="task-desc">Add a "sample Architecture Memo" download to the audit page — gated behind email. Converts fence-sitters who want to see output before paying.<span class="badge-s bs-auto">auto</span></span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 16</span><span class="task-desc">Send Issue 03 of The Dispatch. Theme: "The Formalisation Trap." CTA: Full Infrastructure Audit at KES 8,999. Feature one case study excerpt.</span><span class="task-rev">+KES 18k</span></div>
+  <div class="task-row"><span class="task-day">Day 16</span><span class="task-desc">Set up abandoned audit flow — visitors who start the diagnostic form but don't pay get a 24h reminder email.<span class="badge-s bs-auto">auto</span></span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 17</span><span class="task-desc">Reach out to 5 Triage clients from Week 2 — personalised email offering the full audit upgrade. "Your Gap Score identified X. The Architecture Memo fixes it."</span><span class="task-rev">+KES 9k</span></div>
+  <div class="task-row"><span class="task-day">Day 17</span><span class="task-desc">Build newsletter referral program in Beehiiv — "Refer 3 founders → get 1 free Vault month." Drives organic subscriber growth.<span class="badge-s bs-auto">auto</span></span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 18</span><span class="task-desc">Create YouTube video: "I audited 3 African startups — here's what broke them." Thumbnail + description optimised for search. Links to audit page.</span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 19</span><span class="task-desc">Add Logic Tree Installation as a visible product — KES 15,000 — to strategy page. Write outcome-based copy. Upsell in every audit delivery email.<span class="badge-s bs-new">new rev</span></span><span class="task-rev">+KES 15k</span></div>
+  <div class="task-row"><span class="task-day">Day 20</span><span class="task-desc">LinkedIn post: "Founder Vault — what 30 days inside looks like." Screenshots of resource pack (blurred). Drive Vault signups.</span><span class="task-rev">+KES 6k</span></div>
+  <div class="task-row"><span class="task-day">Day 21</span><span class="task-desc">Week 3 review: audit conversion rate, Vault churn rate, newsletter open rate, Triage-to-full-audit upgrade rate.</span><span class="task-rev">—</span></div>
+  <div class="lbl">Automations to build this week</div>
+  <div class="auto-block">
+    <div class="auto-head"><span class="auto-title">Abandoned audit recovery</span><span class="auto-tag tag-make">Make.com</span></div>
+    <div class="auto-desc">When a user submits the diagnostic form but Supabase sees no corresponding payment within 4 hours → Make sends a single recovery email: "Your gap score is waiting." Links back to the payment page with answers pre-filled.</div>
+    <div class="auto-trigger">Trigger: form_submitted + no payment_confirmed within 4h → recovery email</div>
+  </div>
+  <div class="auto-block">
+    <div class="auto-head"><span class="auto-title">Audit delivery → Logic Tree upsell</span><span class="auto-tag tag-make">Make.com</span></div>
+    <div class="auto-desc">When Architecture Memo is deposited in Client Vault → 48 hours later → send one email: "Your memo identified a delegation problem. A Logic Tree installation solves it in 5 days. KES 15,000." One link, one CTA.</div>
+    <div class="auto-trigger">Trigger: vault.memo_delivered = true → 48h delay → upsell email</div>
+  </div>
+  <div class="auto-block">
+    <div class="auto-head"><span class="auto-title">Sample memo download → email capture</span><span class="auto-tag tag-astro">Astro + Supabase</span></div>
+    <div class="auto-desc">Visitor clicks "Download sample Architecture Memo" → modal asks for email → stored in Supabase → PDF link sent → email auto-tagged as "audit_interested" in Beehiiv → enrolled in a 3-email audit nurture sequence over 7 days.</div>
+    <div class="auto-trigger">Trigger: email submitted → PDF + nurture sequence starts</div>
+  </div>
+</div>
+
+<!-- WEEK 4 -->
+<div class="view" id="v-w4">
+  <div class="metrics">
+    <div class="met"><div class="met-l">Week 4 revenue target</div><div class="met-v">KES 75k</div></div>
+    <div class="met"><div class="met-l">Primary goal</div><div class="met-v">Systemise all</div></div>
+    <div class="met"><div class="met-l">Key deliverable</div><div class="met-v">Full automation</div></div>
+  </div>
+  <div class="lbl">Daily task list</div>
+  <div class="task-row"><span class="task-day">Day 22</span><span class="task-desc">Build the full automated audit pipeline: Triage paid → AI Gap Score → email → 48h upsell → full audit purchased → Vault opened → Memo delivered → Logic Tree upsell. Every step automated except Memo writing.<span class="badge-s bs-auto">auto</span></span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 22</span><span class="task-desc">Publish Issue 04 of The Dispatch. Theme: "What sovereign infrastructure actually looks like." CTA: System Build inquiry form.</span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 23</span><span class="task-desc">Reach out to every existing client from past projects — offer maintenance retainer at KES 8,000/mo. Personalised email, specific to their build.<span class="badge-s bs-new">recurring</span></span><span class="task-rev">+KES 24k</span></div>
+  <div class="task-row"><span class="task-day">Day 23</span><span class="task-desc">Add annual Vault option — KES 5,000/yr (saves 2 months). Email all current monthly Vault members with upgrade offer. Improves cash flow significantly.</span><span class="task-rev">+KES 15k</span></div>
+  <div class="task-row"><span class="task-day">Day 24</span><span class="task-desc">Set up quarterly build slot system — Supabase table tracking available slots. When 2 slots fill, homepage shows "Next availability: [date]." Creates real scarcity.<span class="badge-s bs-auto">auto</span></span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 24</span><span class="task-desc">Automate Vault monthly delivery — on the 1st of each month, Make.com emails all active Vault members with that month's resource pack + community update.<span class="badge-s bs-auto">auto</span></span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 25</span><span class="task-desc">Write and publish a detailed case study on dullugroup.co.ke — one full build project, anonymised. This becomes the primary proof asset for System Build inquiries.</span><span class="task-rev">—</span></div>
+  <div class="task-row"><span class="task-day">Day 26</span><span class="task-desc">Set up Beehiiv sponsorship slot — "This Dispatch is open to one aligned sponsor per issue." Minimum KES 15,000 per slot. Outreach to 5 relevant Kenyan/East African brands.</span><span class="task-rev">+KES 15k</span></div>
+  <div class="task-row"><span class="task-day">Day 27</span><span class="task-desc">Run a 48-hour "Founding Member" Vault push — last call for KES 300/mo rate before it moves to KES 500. Email + LinkedIn + Instagram. Hard deadline.</span><span class="task-rev">+KES 12k</span></div>
+  <div class="task-row"><span class="task-day">Day 28</span><span class="task-desc">Full 4-week audit: revenue per stream, conversion rates, automation health, subscriber count. Set Month 2 targets. The engine is now running.</span><span class="task-rev">—</span></div>
+  <div class="lbl">Automations to build this week</div>
+  <div class="auto-block">
+    <div class="auto-head"><span class="auto-title">Monthly Vault delivery pipeline</span><span class="auto-tag tag-make">Make.com</span></div>
+    <div class="auto-desc">On the 1st of every month: Make queries Supabase for all active Vault members → sends personalised email with that month's resource pack PDF + community thread link + "coming next month" teaser. Zero Ian involvement after content is uploaded.</div>
+    <div class="auto-trigger">Trigger: schedule (1st of month, 08:00 EAT) → member list → bulk email</div>
+  </div>
+  <div class="auto-block">
+    <div class="auto-head"><span class="auto-title">Build slot availability counter</span><span class="auto-tag tag-astro">Astro + Supabase</span></div>
+    <div class="auto-desc">Homepage reads Supabase real-time for current build slots available. When a build inquiry is confirmed and deposit paid, slot count decrements. When 0: homepage shows "Waitlist only" and form switches to a waitlist capture. When a slot reopens: waitlist gets email automatically.</div>
+    <div class="auto-trigger">Trigger: real-time Supabase subscription → DOM update on homepage</div>
+  </div>
+  <div class="auto-block">
+    <div class="auto-head"><span class="auto-title">Full audit pipeline (end to end)</span><span class="auto-tag tag-make">Make.com</span></div>
+    <div class="auto-desc">Triage payment → AI Gap Score generated → delivered via email → 48h → upsell to full audit → full audit payment → Vault opened automatically → Ian notified to write Memo → Memo uploaded → client notified → 48h → Logic Tree upsell email → if purchased → new project initiated. One Make scenario, 11 steps, no manual intervention except Memo writing.</div>
+    <div class="auto-trigger">Trigger: Triage payment → full chain runs to completion</div>
+  </div>
+</div>
+
+<!-- REVENUE MODEL -->
+<div class="view" id="v-revenue">
+  <div class="lbl">Month 1 revenue projection (after 4 weeks)</div>
+  <div class="rev-row"><span class="rev-src">Founder Vault — 50 members × KES 500</span><span class="rev-amt">KES 25,000 <span class="rev-type">recurring</span></span></div>
+  <div class="rev-row"><span class="rev-src">Build maintenance retainers — 3 clients × KES 8,000</span><span class="rev-amt">KES 24,000 <span class="rev-type">recurring</span></span></div>
+  <div class="rev-row"><span class="rev-src">Newsletter sponsorship — 1 sponsor per issue × 4</span><span class="rev-amt">KES 20,000 <span class="rev-type">recurring</span></span></div>
+  <div class="rev-row"><span class="rev-src">Playbook sales — 40 units avg KES 1,200</span><span class="rev-amt">KES 48,000 <span class="rev-type">product</span></span></div>
+  <div class="rev-row"><span class="rev-src">The Triage — 8 purchases × KES 2,999</span><span class="rev-amt">KES 24,000 <span class="rev-type">diagnostic</span></span></div>
+  <div class="rev-row"><span class="rev-src">Full Infrastructure Audit — 4 × KES 8,999</span><span class="rev-amt">KES 36,000 <span class="rev-type">diagnostic</span></span></div>
+  <div class="rev-row"><span class="rev-src">Logic Tree Installation — 1 × KES 15,000</span><span class="rev-amt">KES 15,000 <span class="rev-type">service</span></span></div>
+  <div class="rev-row"><span class="rev-src">System Build — 1 partial deposit (KES 85k build)</span><span class="rev-amt">KES 42,500 <span class="rev-type">build</span></span></div>
+  <div style="border-top:1px solid var(--color-border-primary);margin-top:8px">
+    <div class="total-row"><span>Month 1 total</span><span>KES 234,500</span></div>
+  </div>
+  <div class="metrics" style="margin-top:12px">
+    <div class="met"><div class="met-l">Recurring (monthly)</div><div class="met-v">KES 69k</div></div>
+    <div class="met"><div class="met-l">One-time (month 1)</div><div class="met-v">KES 165k</div></div>
+    <div class="met"><div class="met-l">Automation rate</div><div class="met-v">~85%</div></div>
+  </div>
+  <div class="lbl">Revenue streams by type</div>
+  <div class="rev-row"><span class="rev-src" style="font-weight:500">Recurring (grows every month)</span><span class="rev-amt">KES 69,000/mo</span></div>
+  <div class="rev-row"><span class="rev-src" style="padding-left:12px">→ Vault membership</span><span class="rev-amt">KES 25,000</span></div>
+  <div class="rev-row"><span class="rev-src" style="padding-left:12px">→ Build retainers</span><span class="rev-amt">KES 24,000</span></div>
+  <div class="rev-row"><span class="rev-src" style="padding-left:12px">→ Newsletter sponsorship</span><span class="rev-amt">KES 20,000</span></div>
+  <div class="rev-row" style="margin-top:8px"><span class="rev-src" style="font-weight:500">Month 2 recurring floor (50% growth)</span><span class="rev-amt">KES 103,500/mo</span></div>
+  <div class="note-box" style="margin-top:12px">85% of the pipeline is automated after Week 4. Ian's only manual tasks are: writing the Architecture Memo (1–2 per week), uploading the Vault monthly pack (once/month), and recording one YouTube video per week. Everything else — payment capture, delivery, upsells, nurture sequences, member management — runs without him.</div>
+</div>
+
+</div>
+
+<script>
+function sw(id){
+  document.querySelectorAll('.wtab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  event.target.classList.add('on');
+  document.getElementById('v-'+id).classList.add('on');
+}
+</script>

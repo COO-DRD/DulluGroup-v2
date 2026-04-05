@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courses — DR.DULLU · Young African Founder</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--p:#F5F2ED;--p2:#EDE9E1;--p3:#E3DDD4;--b:#2D241E;--b2:#3D3028;--bm:rgba(45,36,30,0.45);--c:#8B4513;--cl:rgba(139,69,19,0.10);--st:#C8A96E;--br:rgba(45,36,30,0.10);--grain:.035}
+[data-theme="dark"]{--p:#1C1712;--p2:#241E18;--p3:#2D2620;--b:#F0EBE3;--b2:#D9D0C5;--bm:rgba(240,235,227,0.45);--c:#C4763A;--cl:rgba(196,118,58,0.12);--st:#D4B882;--br:rgba(240,235,227,0.10);--grain:.055}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--p);color:var(--b);font-family:'DM Sans',sans-serif;transition:background .3s,color .3s;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:var(--grain);pointer-events:none;z-index:999}
+.wrap{max-width:900px;margin:0 auto;padding:0 2rem}
+nav{position:fixed;top:0;left:0;right:0;padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;z-index:100}
+.nm{font-family:'Cormorant Garamond',serif;font-size:.9rem;letter-spacing:.2em;color:var(--b);text-decoration:none}.nm:hover{color:var(--c)}
+.nl{display:flex;gap:2rem;align-items:center}
+.nl a{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.08em;color:var(--bm);text-decoration:none;transition:color .2s}.nl a:hover,.nl a.active{color:var(--c)}
+.hero{padding:10rem 0 6rem;border-bottom:1px solid var(--br)}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.12em;color:var(--c);margin-bottom:1.5rem}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,6.5rem);font-weight:400;line-height:.95;letter-spacing:-.02em;margin-bottom:1.5rem}
+.hero h1 em{font-style:italic;color:var(--c)}
+.hero p{font-family:'DM Sans',sans-serif;font-size:1.05rem;color:var(--bm);max-width:52ch;line-height:1.7}
+
+/* COURSE CARDS */
+.course-list{margin-top:0}
+.course-card{border-bottom:1px solid var(--br);padding:3.5rem 0;display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start;cursor:pointer;transition:background .15s}
+.course-card:first-child{border-top:1px solid var(--br)}
+.course-card:hover{background:var(--p2);margin:0 -2rem;padding-left:2rem;padding-right:2rem}
+.course-left{}
+.course-code{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.1em;color:var(--c);margin-bottom:.8rem}
+.course-price{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:400;line-height:1;color:var(--b);margin-bottom:.3rem}
+.course-price-usd{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--bm);margin-bottom:.8rem}
+.course-format{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--bm);line-height:1.6}
+.course-badge{display:inline-block;margin-top:.8rem;font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.08em;color:var(--c);background:var(--cl);padding:.3rem .7rem}
+.course-right{}
+.course-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,4vw,2.5rem);font-weight:400;line-height:1.15;margin-bottom:.8rem}
+.course-hook{font-family:'DM Sans',sans-serif;font-style:italic;font-size:1rem;color:var(--bm);margin-bottom:1.2rem;line-height:1.6}
+.course-desc{font-family:'DM Sans',sans-serif;font-size:.95rem;color:var(--b2);line-height:1.8;margin-bottom:1.5rem}
+.course-weeks{margin:1.5rem 0}
+.week-label{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.1em;color:var(--bm);margin-bottom:.8rem}
+.week-row{display:flex;gap:1rem;padding:.6rem 0;border-top:1px solid var(--br);align-items:baseline}
+.week-num{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--c);min-width:4rem;flex-shrink:0}
+.week-title{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:400;color:var(--b);margin-right:.5rem}
+.week-sub{font-family:'DM Sans',sans-serif;font-size:.82rem;color:var(--bm)}
+.course-includes{margin:1.5rem 0;padding:1.2rem 1.5rem;background:var(--p2);border-left:2px solid var(--c)}
+.ci-label{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.08em;color:var(--c);margin-bottom:.6rem}
+.ci-list{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
+.ci-item{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--b2);background:var(--p3);padding:.25rem .6rem}
+.course-cta{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.1em;color:var(--c);text-decoration:none;border-bottom:1px solid var(--c);padding-bottom:2px;display:inline-block;margin-top:.5rem;transition:opacity .2s}
+.course-cta:hover{opacity:.7}
+
+/* FLAGSHIP BAND */
+.flagship-band{background:var(--p3);padding:2rem;margin:3rem 0;border-left:3px solid var(--c)}
+.fb-label{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:var(--c);margin-bottom:.5rem}
+.fb-text{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;color:var(--b);line-height:1.6}
+
+/* PATHWAY */
+.pathway{padding:4rem 0;border-top:1px solid var(--br)}
+.pathway-label{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.1em;color:var(--bm);margin-bottom:2rem}
+.pathway-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--br)}
+.ps{padding:1.5rem;border-right:1px solid var(--br);position:relative}
+.ps:last-child{border-right:none}
+.ps-num{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--c);margin-bottom:.5rem}
+.ps-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;margin-bottom:.3rem}
+.ps-sub{font-family:'DM Sans',sans-serif;font-size:.78rem;color:var(--bm);line-height:1.5}
+.ps-arrow{position:absolute;top:1.5rem;right:-0.5rem;font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--c);z-index:1;background:var(--p)}
+
+footer{padding:2.5rem 0;border-top:1px solid var(--c);margin-top:4rem}
+.fi{display:flex;justify-content:space-between;align-items:center}
+.fm{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--bm)}
+.tt{position:fixed;bottom:2rem;right:2rem;z-index:200;background:none;border:none;cursor:pointer;padding:.5rem}
+.tt svg{width:16px;height:16px;stroke:var(--bm);fill:none;stroke-width:1.5;transition:stroke .2s}.tt:hover svg{stroke:var(--c)}
+.settle{opacity:0;transform:translateY(14px);transition:opacity .5s cubic-bezier(.25,.46,.45,.94),transform .5s cubic-bezier(.25,.46,.45,.94)}.settle.in{opacity:1;transform:translateY(0)}
+@media(max-width:640px){.course-card{grid-template-columns:1fr;gap:1.5rem}.pathway-steps{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nm" href="#">DULLU GROUP</a>
+  <div class="nl">
+    <a href="playbook-catalog.html">Playbooks</a>
+    <a href="#" class="active">Courses</a>
+    <a href="sane-framework.html">S.A.N.E.</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <section class="hero">
+    <p class="eyebrow">YOUNG AFRICAN FOUNDER · COURSES · S.A.N.E. CURRICULUM</p>
+    <h1>Sovereign<br><em>Curricula.</em></h1>
+    <p>Four courses structured around the S.A.N.E. Framework. Self-paced. Fully async. Delivered without meetings. Each one installs a phase of your sovereign infrastructure.</p>
+    <div style="margin-top:1.5rem;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--bm)">KES 6,500 – 12,000 · SELF-PACED · NO LIVE SESSIONS REQUIRED</div>
+  </section>
+
+  <div class="flagship-band settle">
+    <p class="fb-label">RECOMMENDED ENTRY POINT</p>
+    <p class="fb-text">"Begin with The Sovereign Operator if you want the complete framework. Begin with the specialist courses if you have a specific operational problem that cannot wait six weeks."</p>
+    <p style="margin-top:.8rem;font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--bm)">— Ian (DR.DULLU) Dullu</p>
+  </div>
+
+  <section class="course-list settle">
+
+    <!-- COURSE 01 — FLAGSHIP -->
+    <div class="course-card">
+      <div class="course-left">
+        <p class="course-code">COURSE-01 · ALL PHASES</p>
+        <p class="course-price">KES 12,000</p>
+        <p class="course-price-usd">~$92 USD</p>
+        <p class="course-format">6 WEEKS<br>SELF-PACED<br>18 VIDEO LESSONS<br>6 WORKSHEETS<br>COMMUNITY ACCESS</p>
+        <span class="course-badge">FLAGSHIP COURSE</span>
+      </div>
+      <div class="course-right">
+        <h2 class="course-title">The Sovereign Operator</h2>
+        <p class="course-hook">The complete S.A.N.E. Framework — from Gap Score to running infrastructure — in six weeks.</p>
+        <p class="course-desc">This is the capstone product of the entire DR.DULLU catalog. It takes a founder through all four phases of S.A.N.E. — Scan, Architect, Install, Evolve — with video lessons, worksheets, and a private community. Completing it is the equivalent of a guided, self-directed audit, run by the founder themselves under Ian's methodology. The founder who completes this course does not need to understand generic business frameworks. They understand their own.</p>
+        <div class="course-weeks">
+          <p class="week-label">CURRICULUM · 6 WEEKS</p>
+          <div class="week-row"><span class="week-num">WEEK 1</span><span class="week-title">Running your first Gap Score</span><span class="week-sub">Live diagnosis — 3 lessons + gap score worksheet</span></div>
+          <div class="week-row"><span class="week-num">WEEK 2</span><span class="week-title">Pathology mapping</span><span class="week-sub">The 5 UBUNTU OS diseases — how to locate and name each one</span></div>
+          <div class="week-row"><span class="week-num">WEEK 3</span><span class="week-title">Vocabulary OS + Logic Trees</span><span class="week-sub">Build your UBUNTU OS and your first decision tree</span></div>
+          <div class="week-row"><span class="week-num">WEEK 4</span><span class="week-title">Async operations</span><span class="week-sub">The full transition playbook — moving off WhatsApp and meetings</span></div>
+          <div class="week-row"><span class="week-num">WEEK 5</span><span class="week-title">Payment infrastructure</span><span class="week-sub">Daraja, automations, client portals — no code required</span></div>
+          <div class="week-row"><span class="week-num">WEEK 6</span><span class="week-title">The 90-day protocol</span><span class="week-sub">Maintenance, re-audit, and graduation Gap Score comparison</span></div>
+        </div>
+        <div class="course-includes">
+          <p class="ci-label">WHAT IS INCLUDED</p>
+          <ul class="ci-list">
+            <li class="ci-item">18 video lessons (15–20 min each)</li>
+            <li class="ci-item">6 weekly worksheets</li>
+            <li class="ci-item">Gap Score template</li>
+            <li class="ci-item">UBUNTU OS Notion template</li>
+            <li class="ci-item">Logic Tree builder</li>
+            <li class="ci-item">Async transition calendar</li>
+            <li class="ci-item">Community access (cohort)</li>
+            <li class="ci-item">Graduation Gap Score report</li>
+          </ul>
+        </div>
+        <a class="course-cta" href="https://media.dullugroup.co.ke" target="_blank">ENTER THE STUDIO TO ENROL →</a>
+      </div>
+    </div>
+
+    <!-- COURSE 02 — GAP SCORE CERT -->
+    <div class="course-card">
+      <div class="course-left">
+        <p class="course-code">COURSE-02 · SCAN · PHASE 1</p>
+        <p class="course-price">KES 8,000</p>
+        <p class="course-price-usd">~$61 USD</p>
+        <p class="course-format">4 WEEKS<br>SELF-PACED<br>FINAL ASSESSMENT<br>CERTIFICATE ISSUED</p>
+        <span class="course-badge">CERTIFICATION</span>
+      </div>
+      <div class="course-right">
+        <h2 class="course-title">Gap Score Certification</h2>
+        <p class="course-hook">Become certified to run Gap Score diagnostics inside your own business, or for clients.</p>
+        <p class="course-desc">This course has a dual market. First: founders who want to deeply understand their own operational health, not just receive a number. Second: consultants, operators, and advisors who want to offer Gap Score diagnostics to their own clients, carrying the DR.DULLU methodology into markets Ian will never personally reach. Completing the course and passing the final assessment earns a DR.DULLU Certified Gap Score Analyst credential — the first formal certification in the UBUNTU OS ecosystem.</p>
+        <p class="course-desc" style="margin-top:-.5rem">The final assessment requires you to submit a real Gap Score you have run on a real business (with consent). Ian reviews every submission personally and provides written feedback before the certificate is issued. This is not a passive credential.</p>
+        <div class="course-weeks">
+          <p class="week-label">CURRICULUM · 4 WEEKS</p>
+          <div class="week-row"><span class="week-num">WEEK 1</span><span class="week-title">The Gap Score methodology</span><span class="week-sub">Full technical breakdown — how each of the 100 points is derived</span></div>
+          <div class="week-row"><span class="week-num">WEEK 2</span><span class="week-title">Running a live scan</span><span class="week-sub">Three practice businesses — anonymised case studies with guided scoring</span></div>
+          <div class="week-row"><span class="week-num">WEEK 3</span><span class="week-title">Scoring and presenting findings</span><span class="week-sub">The Architecture Memo format — how to communicate findings without softening them</span></div>
+          <div class="week-row"><span class="week-num">WEEK 4</span><span class="week-title">Final assessment</span><span class="week-sub">Submit a real Gap Score on a real business — Ian reviews and issues certificate</span></div>
+        </div>
+        <div class="course-includes">
+          <p class="ci-label">WHAT IS INCLUDED</p>
+          <ul class="ci-list">
+            <li class="ci-item">12 video lessons</li>
+            <li class="ci-item">3 annotated case studies</li>
+            <li class="ci-item">Gap Score master template</li>
+            <li class="ci-item">Assessment submission portal</li>
+            <li class="ci-item">Ian's written feedback</li>
+            <li class="ci-item">DR.DULLU Certified analyst credential</li>
+          </ul>
+        </div>
+        <a class="course-cta" href="https://media.dullugroup.co.ke" target="_blank">ENTER THE STUDIO TO ENROL →</a>
+      </div>
+    </div>
+
+    <!-- COURSE 03 — DARAJA -->
+    <div class="course-card">
+      <div class="course-left">
+        <p class="course-code">COURSE-03 · INSTALL · PHASE 3</p>
+        <p class="course-price">KES 9,500</p>
+        <p class="course-price-usd">~$73 USD</p>
+        <p class="course-format">3 WEEKS<br>TECHNICAL<br>VIDEO + BUILD GUIDES<br>MAKE.COM WORKFLOWS</p>
+        <span class="course-badge">EAST AFRICA ONLY</span>
+      </div>
+      <div class="course-right">
+        <h2 class="course-title">Build With Daraja</h2>
+        <p class="course-hook">The only East Africa–specific course on building payment automation with M-Pesa and Make.com.</p>
+        <p class="course-desc">The Daraja API is the most powerful financial infrastructure tool available to any business operating in Kenya, Uganda, Tanzania, or Rwanda — and almost no founder is using it correctly. Every existing guide is written by developers for developers. This course was written for the founder who collects M-Pesa payments and is still doing it manually, or the junior developer who knows Daraja exists but has never deployed a real pipeline. It is the only course of its kind in the region, and it positions Ian as the undisputed authority on East African payment infrastructure.</p>
+        <div class="course-weeks">
+          <p class="week-label">CURRICULUM · 3 WEEKS</p>
+          <div class="week-row"><span class="week-num">WEEK 1</span><span class="week-title">Daraja architecture</span><span class="week-sub">What it is, what it can do, what it cannot — plain-language, no prerequisites</span></div>
+          <div class="week-row"><span class="week-num">WEEK 2</span><span class="week-title">Building the 3 core flows</span><span class="week-sub">STK Push, payment confirmation webhook, B2C payout — built from scratch</span></div>
+          <div class="week-row"><span class="week-num">WEEK 3</span><span class="week-title">The full automated pipeline</span><span class="week-sub">Payment → Supabase → email → client portal, assembled in Make.com with no code</span></div>
+        </div>
+        <div class="course-includes">
+          <p class="ci-label">WHAT IS INCLUDED</p>
+          <ul class="ci-list">
+            <li class="ci-item">9 video lessons</li>
+            <li class="ci-item">3 Make.com scenario templates</li>
+            <li class="ci-item">Daraja API setup guide</li>
+            <li class="ci-item">Developer brief template</li>
+            <li class="ci-item">Payment reconciliation calculator</li>
+            <li class="ci-item">Real cost comparison worksheet</li>
+            <li class="ci-item">Sandbox test credentials guide</li>
+          </ul>
+        </div>
+        <a class="course-cta" href="https://media.dullugroup.co.ke" target="_blank">ENTER THE STUDIO TO ENROL →</a>
+      </div>
+    </div>
+
+    <!-- COURSE 04 — BRAND -->
+    <div class="course-card">
+      <div class="course-left">
+        <p class="course-code">COURSE-04 · EVOLVE · PHASE 4</p>
+        <p class="course-price">KES 6,500</p>
+        <p class="course-price-usd">~$50 USD</p>
+        <p class="course-format">2 WEEKS<br>CONCEPTUAL<br>VIDEO + WORKSHOP<br>LIVE CASE STUDY</p>
+        <span class="course-badge">HIGHEST SHAREABILITY</span>
+      </div>
+      <div class="course-right">
+        <h2 class="course-title">The African Brand as Infrastructure</h2>
+        <p class="course-hook">Why brand is not marketing — it is the sovereign identity layer of a multi-generational business.</p>
+        <p class="course-desc">This is Ian's most philosophical course — and the one that will generate the deepest loyalty within the Young African Founder community. It addresses the identity crisis at the heart of African brand building: the temptation to mimic Western frameworks wholesale, the systematic undervaluation of African cultural capital as a competitive moat, and the practical steps to building a brand that compounds in meaning over decades rather than merely converting in the short term.</p>
+        <p class="course-desc" style="margin-top:-.5rem">Kitenge Treasures — Ian's own fashion brand — is the primary live case study throughout the course. The course draws on Akan linguist staff symbolism, Kuba textile precision, and Adinkra design philosophy as frameworks for thinking about brand as a form of infrastructure rather than as a layer of marketing applied over an existing product.</p>
+        <div class="course-weeks">
+          <p class="week-label">CURRICULUM · 2 WEEKS</p>
+          <div class="week-row"><span class="week-num">WEEK 1</span><span class="week-title">What brand actually is</span><span class="week-sub">Identity vs aesthetics vs marketing — the structural distinction</span></div>
+          <div class="week-row"><span class="week-num">WEEK 1</span><span class="week-title">African design as competitive moat</span><span class="week-sub">Akan, Kuba, Adinkra as strategic frameworks — not decoration</span></div>
+          <div class="week-row"><span class="week-num">WEEK 2</span><span class="week-title">Building the brand infrastructure layer</span><span class="week-sub">Language, visual system, behavioural protocols — the three layers of sovereign brand</span></div>
+          <div class="week-row"><span class="week-num">WEEK 2</span><span class="week-title">Case study — live workshop</span><span class="week-sub">Kitenge Treasures + DR.DULLU as parallel examples of brand built as infrastructure</span></div>
+        </div>
+        <div class="course-includes">
+          <p class="ci-label">WHAT IS INCLUDED</p>
+          <ul class="ci-list">
+            <li class="ci-item">8 video lessons</li>
+            <li class="ci-item">Brand infrastructure audit template</li>
+            <li class="ci-item">Kitenge Treasures case study PDF</li>
+            <li class="ci-item">Visual identity sovereignty worksheet</li>
+            <li class="ci-item">Brand vocabulary builder</li>
+            <li class="ci-item">Community discussion thread</li>
+          </ul>
+        </div>
+        <a class="course-cta" href="https://media.dullugroup.co.ke" target="_blank">ENTER THE STUDIO TO ENROL →</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- LEARNING PATHWAY -->
+  <section class="pathway settle">
+    <p class="pathway-label">RECOMMENDED_PATH · HOW TO SEQUENCE YOUR LEARNING</p>
+    <div class="pathway-steps">
+      <div class="ps">
+        <p class="ps-num">STEP 01</p>
+        <p class="ps-title">PB-02</p>
+        <p class="ps-sub">Why Your Business Breaks at 10 Clients — KES 999. Understand the problem.</p>
+        <span class="ps-arrow">→</span>
+      </div>
+      <div class="ps">
+        <p class="ps-num">STEP 02</p>
+        <p class="ps-title">PB-01</p>
+        <p class="ps-sub">The 48-Hour Business Scan — KES 1,499. Produce your Gap Score.</p>
+        <span class="ps-arrow">→</span>
+      </div>
+      <div class="ps">
+        <p class="ps-num">STEP 03</p>
+        <p class="ps-title">COURSE-01</p>
+        <p class="ps-sub">The Sovereign Operator — KES 12,000. Complete all four S.A.N.E. phases.</p>
+        <span class="ps-arrow">→</span>
+      </div>
+      <div class="ps">
+        <p class="ps-num">STEP 04</p>
+        <p class="ps-title">FULL AUDIT</p>
+        <p class="ps-sub">Infrastructure Audit with Ian — KES 8,999. The professional diagnostic.</p>
+      </div>
+    </div>
+    <p style="margin-top:1.5rem;font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--bm)">SPECIALIST COURSES (DARAJA · BRAND · CERTIFICATION) CAN BE TAKEN AT ANY POINT IN THE SEQUENCE</p>
+  </section>
+
+  <footer>
+    <div class="fi">
+      <span class="fm">© DULLU GROUP · NAIROBI</span>
+      <span class="fm">UBUNTU OS · MEDIA.DULLUGROUP.CO.KE</span>
+    </div>
+  </footer>
+</div>
+
+<button class="tt" onclick="toggleTheme()" title="Toggle theme">
+  <svg id="ti" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
+<script>
+const saved=localStorage.getItem('dullu-theme');
+if(saved)document.documentElement.setAttribute('data-theme',saved);
+function toggleTheme(){const cur=document.documentElement.getAttribute('data-theme');const next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);localStorage.setItem('dullu-theme',next);document.getElementById('ti').innerHTML=next==='dark'?'<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>':'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';}
+if(saved==='dark')document.getElementById('ti').innerHTML='<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}}),{threshold:.05});
+document.querySelectorAll('.settle').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

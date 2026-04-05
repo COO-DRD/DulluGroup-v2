@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playbooks — DR.DULLU · Young African Founder</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--p:#F5F2ED;--p2:#EDE9E1;--p3:#E3DDD4;--b:#2D241E;--b2:#3D3028;--bm:rgba(45,36,30,0.45);--c:#8B4513;--cl:rgba(139,69,19,0.10);--st:#C8A96E;--br:rgba(45,36,30,0.10);--grain:.035}
+[data-theme="dark"]{--p:#1C1712;--p2:#241E18;--p3:#2D2620;--b:#F0EBE3;--b2:#D9D0C5;--bm:rgba(240,235,227,0.45);--c:#C4763A;--cl:rgba(196,118,58,0.12);--st:#D4B882;--br:rgba(240,235,227,0.10);--grain:.055}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--p);color:var(--b);font-family:'DM Sans',sans-serif;transition:background .3s,color .3s;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:var(--grain);pointer-events:none;z-index:999}
+.wrap{max-width:900px;margin:0 auto;padding:0 2rem}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;z-index:100}
+.nm{font-family:'Cormorant Garamond',serif;font-size:.9rem;letter-spacing:.2em;color:var(--b);text-decoration:none}
+.nm:hover{color:var(--c)}
+.nl{display:flex;gap:2rem;align-items:center}
+.nl a{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.08em;color:var(--bm);text-decoration:none;transition:color .2s}
+.nl a:hover{color:var(--c)}
+.nl a.active{color:var(--c)}
+
+/* HERO */
+.hero{padding:10rem 0 6rem;border-bottom:1px solid var(--br)}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.12em;color:var(--c);margin-bottom:1.5rem}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,6.5rem);font-weight:400;line-height:.95;letter-spacing:-.02em;margin-bottom:1.5rem}
+.hero h1 em{font-style:italic;color:var(--c)}
+.hero p{font-family:'DM Sans',sans-serif;font-size:1.05rem;color:var(--bm);max-width:52ch;line-height:1.7}
+.filter-row{display:flex;gap:2.5rem;padding:2rem 0;border-bottom:1px solid var(--br);flex-wrap:wrap}
+.filter-btn{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:var(--bm);background:none;border:none;cursor:pointer;padding:0;transition:color .2s;position:relative}
+.filter-btn:hover{color:var(--c)}
+.filter-btn.on{color:var(--c)}
+.filter-btn.on::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:1px;background:var(--c);animation:drawU .3s ease forwards}
+@keyframes drawU{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* PLAYBOOK GRID */
+.pb-list{display:grid;grid-template-columns:1fr 1fr;gap:0;border-left:1px solid var(--br)}
+.pb-card{border-right:1px solid var(--br);border-bottom:1px solid var(--br);padding:2.5rem 2rem;cursor:pointer;transition:background .2s;position:relative;overflow:hidden}
+.pb-card:hover{background:var(--p2)}
+.pb-card.bundle{grid-column:span 2;background:var(--p2)}
+.pb-card.bundle:hover{background:var(--p3)}
+.pb-code{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.1em;color:var(--c);margin-bottom:.8rem}
+.pb-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;line-height:1.2;margin-bottom:.6rem}
+.pb-hook{font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--bm);line-height:1.6;margin-bottom:1.5rem}
+.pb-meta{display:flex;align-items:center;justify-content:space-between}
+.pb-price{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:var(--b)}
+.pb-type{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--bm)}
+.pb-arrow{position:absolute;bottom:2rem;right:2rem;font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--c);opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s}
+.pb-card:hover .pb-arrow{opacity:1;transform:translateX(0)}
+
+/* DETAIL OVERLAY */
+.overlay{position:fixed;inset:0;z-index:300;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;opacity:0;transition:opacity .3s}
+.overlay.open{opacity:1;pointer-events:all}
+.overlay-bg{position:absolute;inset:0;background:rgba(45,36,30,.5)}
+.overlay-sheet{position:relative;background:var(--p);width:100%;max-width:760px;max-height:85vh;overflow-y:auto;padding:3rem 2.5rem 4rem;transform:translateY(40px);transition:transform .35s cubic-bezier(.25,.46,.45,.94)}
+.overlay.open .overlay-sheet{transform:translateY(0)}
+.sheet-close{position:absolute;top:1.5rem;right:1.5rem;font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--bm);background:none;border:none;cursor:pointer;letter-spacing:.1em;transition:color .2s}
+.sheet-close:hover{color:var(--c)}
+.sheet-code{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:var(--c);margin-bottom:1.2rem}
+.sheet-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,5vw,3rem);font-weight:400;line-height:1.15;margin-bottom:1rem}
+.sheet-price{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--b);margin-bottom:.3rem}
+.sheet-price-sub{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--bm);margin-bottom:2rem}
+.sheet-rule{width:100%;height:1px;background:var(--c);margin-bottom:2rem}
+.sheet-intro{font-family:'DM Sans',sans-serif;font-size:1rem;line-height:1.85;color:var(--b2);margin-bottom:2rem}
+.sheet-section{margin-bottom:1.5rem}
+.sheet-section-label{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:var(--bm);margin-bottom:.8rem}
+.sheet-contents{list-style:none;border-left:1px solid var(--br);padding-left:1.5rem}
+.sheet-contents li{font-family:'DM Sans',sans-serif;font-size:.92rem;color:var(--b2);line-height:1.7;padding:.25rem 0;border-bottom:1px solid var(--br)}
+.sheet-contents li:last-child{border-bottom:none}
+.sheet-contents li::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--c);margin-right:.75rem;vertical-align:middle;flex-shrink:0}
+.sheet-cta{display:inline-block;margin-top:2rem;font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.1em;color:var(--c);text-decoration:none;border-bottom:1px solid var(--c);padding-bottom:2px;transition:opacity .2s}
+.sheet-cta:hover{opacity:.7}
+.sheet-ideal{background:var(--p2);padding:1.2rem 1.5rem;margin:1.5rem 0;border-left:2px solid var(--c)}
+.sheet-ideal-label{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--c);letter-spacing:.08em;margin-bottom:.4rem}
+.sheet-ideal p{font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--b2);line-height:1.6}
+
+/* BUNDLE */
+.bundle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--br);margin-top:1.5rem}
+.bundle-item{background:var(--p3);padding:1.2rem 1rem}
+.bundle-item-code{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--bm);margin-bottom:.4rem}
+.bundle-item-name{font-family:'Cormorant Garamond',serif;font-size:1rem;line-height:1.3;margin-bottom:.3rem}
+.bundle-item-price{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--bm)}
+
+/* FOOTER */
+footer{padding:2.5rem 0;border-top:1px solid var(--c);margin-top:6rem}
+.footer-inner{display:flex;justify-content:space-between;align-items:center}
+.fmono{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--bm)}
+
+/* THEME */
+.tt{position:fixed;bottom:2rem;right:2rem;z-index:200;background:none;border:none;cursor:pointer;padding:.5rem}
+.tt svg{width:16px;height:16px;stroke:var(--bm);fill:none;stroke-width:1.5;transition:stroke .2s}
+.tt:hover svg{stroke:var(--c)}
+
+/* SETTLE */
+.settle{opacity:0;transform:translateY(16px);transition:opacity .5s cubic-bezier(.25,.46,.45,.94),transform .5s cubic-bezier(.25,.46,.45,.94)}
+.settle.in{opacity:1;transform:translateY(0)}
+
+@media(max-width:640px){.pb-list{grid-template-columns:1fr}.pb-card.bundle{grid-column:span 1}.bundle-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nm" href="#">DULLU GROUP</a>
+  <div class="nl">
+    <a href="#" class="active">Playbooks</a>
+    <a href="course-catalog.html">Courses</a>
+    <a href="sane-framework.html">S.A.N.E.</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <section class="hero">
+    <p class="eyebrow">YOUNG AFRICAN FOUNDER · SOVEREIGN INFRASTRUCTURE · PRODUCT CATALOG</p>
+    <h1>Field<br><em>Playbooks.</em></h1>
+    <p>Operational field manuals for African founders. Each one maps to a phase of the S.A.N.E. Framework. Each one produces a measurable change in your operational chassis.</p>
+    <div style="margin-top:1.5rem; font-family:'JetBrains Mono',monospace; font-size:.62rem; color:var(--bm)">KES 999 – 3,500 · PDF + TEMPLATES · INSTANT DELIVERY</div>
+  </section>
+
+  <div class="filter-row">
+    <button class="filter-btn on" onclick="filter('all',this)">ALL</button>
+    <button class="filter-btn" onclick="filter('scan',this)">SCAN — P1</button>
+    <button class="filter-btn" onclick="filter('architect',this)">ARCHITECT — P2</button>
+    <button class="filter-btn" onclick="filter('install',this)">INSTALL — P3</button>
+    <button class="filter-btn" onclick="filter('evolve',this)">EVOLVE — P4</button>
+  </div>
+
+  <div class="pb-list settle" id="pb-list">
+
+    <!-- PB-01 -->
+    <div class="pb-card" data-phase="scan" onclick="open_sheet('pb01')">
+      <p class="pb-code">PB-01 · SCAN · BESTSELLER</p>
+      <h2 class="pb-title">The 48-Hour Business Scan</h2>
+      <p class="pb-hook">A founder does this alone, in two days, with no consultant. The result is their first real Gap Score.</p>
+      <div class="pb-meta">
+        <span class="pb-price">KES 1,499</span>
+        <span class="pb-type">PDF PLAYBOOK</span>
+      </div>
+      <span class="pb-arrow">OPEN →</span>
+    </div>
+
+    <!-- PB-02 -->
+    <div class="pb-card" data-phase="scan" onclick="open_sheet('pb02')">
+      <p class="pb-code">PB-02 · SCAN</p>
+      <h2 class="pb-title">Why Your Business Breaks at 10 Clients</h2>
+      <p class="pb-hook">The exact operational fracture points that appear when a founder scales past manual capacity.</p>
+      <div class="pb-meta">
+        <span class="pb-price">KES 999</span>
+        <span class="pb-type">PDF PLAYBOOK</span>
+      </div>
+      <span class="pb-arrow">OPEN →</span>
+    </div>
+
+    <!-- PB-03 -->
+    <div class="pb-card" data-phase="architect" onclick="open_sheet('pb03')">
+      <p class="pb-code">PB-03 · ARCHITECT · FLAGSHIP</p>
+      <h2 class="pb-title">The Sovereign Vocabulary Kit</h2>
+      <p class="pb-hook">Build the UBUNTU OS for your business — a living vocabulary that ends Semantic Decay permanently.</p>
+      <div class="pb-meta">
+        <span class="pb-price">KES 1,999</span>
+        <span class="pb-type">PDF + NOTION TEMPLATE</span>
+      </div>
+      <span class="pb-arrow">OPEN →</span>
+    </div>
+
+    <!-- PB-04 -->
+    <div class="pb-card" data-phase="architect" onclick="open_sheet('pb04')">
+      <p class="pb-code">PB-04 · ARCHITECT</p>
+      <h2 class="pb-title">Build Your First Logic Tree</h2>
+      <p class="pb-hook">Turn your most repeated decision into a tree that runs without you. Your first act of delegation.</p>
+      <div class="pb-meta">
+        <span class="pb-price">KES 1,499</span>
+        <span class="pb-type">PDF + TEMPLATE</span>
+      </div>
+      <span class="pb-arrow">OPEN →</span>
+    </div>
+
+    <!-- PB-05 -->
+    <div class="pb-card" data-phase="install" onclick="open_sheet('pb05')">
+      <p class="pb-code">PB-05 · INSTALL</p>
+      <h2 class="pb-title">The Async Business</h2>
+      <p class="pb-hook">Eliminate the Sync Call Tax. A step-by-step guide to async operations built for East African founders.</p>
+      <div class="pb-meta">
+        <span class="pb-price">KES 1,499</span>
+        <span class="pb-type">PDF PLAYBOOK</span>
+      </div>
+      <span class="pb-arrow">OPEN →</span>
+    </div>
+
+    <!-- PB-06 -->
+    <div class="pb-card" data-phase="install" onclick="open_sheet('pb06')">
+      <p class="pb-code">PB-06 · INSTALL · UNIQUE</p>
+      <h2 class="pb-title">Daraja for Non-Developers</h2>
+      <p class="pb-hook">The only playbook explaining M-Pesa payment automation to non-technical African founders.</p>
+      <div class="pb-meta">
+        <span class="pb-price">KES 1,999</span>
+        <span class="pb-type">PDF PLAYBOOK</span>
+      </div>
+      <span class="pb-arrow">OPEN →</span>
+    </div>
+
+    <!-- PB-07 -->
+    <div class="pb-card" data-phase="evolve" onclick="open_sheet('pb07')">
+      <p class="pb-code">PB-07 · EVOLVE</p>
+      <h2 class="pb-title">The 90-Day Re-Audit</h2>
+      <p class="pb-hook">Run your own quarterly infrastructure check before your business regresses under growth pressure.</p>
+      <div class="pb-meta">
+        <span class="pb-price">KES 999</span>
+        <span class="pb-type">PDF PLAYBOOK</span>
+      </div>
+      <span class="pb-arrow">OPEN →</span>
+    </div>
+
+    <!-- BUNDLE -->
+    <div class="pb-card bundle" data-phase="all" onclick="open_sheet('bundle')">
+      <p class="pb-code">PB-BUNDLE · ALL PHASES · BEST VALUE</p>
+      <h2 class="pb-title" style="font-size:2rem">The Sovereign Founder Stack</h2>
+      <p class="pb-hook">PB-01 + PB-03 + PB-05 — the three highest-leverage playbooks. The fastest path from reactive building to sovereign operations.</p>
+      <div class="pb-meta">
+        <div>
+          <span class="pb-price">KES 3,500</span>
+          <span style="font-family:'DM Sans',sans-serif;font-size:.8rem;color:var(--bm);margin-left:1rem;text-decoration:line-through">KES 4,997</span>
+        </div>
+        <span class="pb-type">3-PLAYBOOK BUNDLE · SAVE KES 1,497</span>
+      </div>
+      <span class="pb-arrow">OPEN →</span>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="fmono">© DULLU GROUP · NAIROBI</span>
+      <span class="fmono">UBUNTU OS · MEDIA.DULLUGROUP.CO.KE</span>
+    </div>
+  </footer>
+</div>
+
+<!-- DETAIL SHEETS -->
+<div class="overlay" id="overlay" onclick="close_sheet_bg(event)">
+  <div class="overlay-bg"></div>
+  <div class="overlay-sheet" id="sheet-content">
+    <button class="sheet-close" onclick="close_sheet()">CLOSE ×</button>
+    <!-- content injected by JS -->
+  </div>
+</div>
+
+<button class="tt" onclick="toggleTheme()" title="Toggle theme">
+  <svg id="ti" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
+
+<script>
+const sheets = {
+pb01: {
+  code:'PB-01 · SCAN · PHASE 1',
+  title:'The 48-Hour Business Scan',
+  price:'KES 1,499',
+  sub:'PDF PLAYBOOK · INSTANT DELIVERY · FILLABLE TEMPLATE INCLUDED',
+  intro:'Most founders have never actually mapped their own operations. They hold a story about how the business runs — one assembled from memory, shaped by daily fire-fighting, and never stress-tested against reality. This playbook dismantles that story. In 48 hours, working alone, you will produce your first Gap Score: a clinical, 100-point index of your business\'s operational sovereignty. The number will be uncomfortable. That is the point.',
+  ideal:'For: Founders with 3–20 clients experiencing recurring chaos they cannot locate the source of. For anyone who suspects their business runs on their presence rather than on infrastructure.',
+  contents:['What a Gap Score is and how to read it without self-deception','The 5 UBUNTU OS Pathologies — a full self-diagnosis checklist','Mapping your actual process vs your assumed process (they will differ)','Identifying your Delegation Deficit score on a 1–10 scale','The Semantic Decay test — run it with your team in 20 minutes','The Sync Call Tax calculator — your calendar\'s real cost in KES per month','Your personal Gap Score template (fillable PDF, print-ready)','What to do with your score — a specific recommended action per pathology'],
+  cta:'Enter the Studio to purchase →',
+},
+pb02: {
+  code:'PB-02 · SCAN · PHASE 1',
+  title:'Why Your Business Breaks at 10 Clients',
+  price:'KES 999',
+  sub:'PDF PLAYBOOK · INSTANT DELIVERY',
+  intro:'There is a number. For most African service businesses and early-stage startups, it is somewhere between 8 and 15 clients. Below that number, the founder\'s presence holds everything together through force of will. Above that number, the systems that worked — or seemed to work — stop working. Orders get missed. Communication degrades. The founder is on the phone constantly. This playbook is a clinical explanation of why that happens structurally, and exactly what three systems you need to install before you hit that wall. Reading it before you reach the number is worth more than reading it after.',
+  ideal:'For: Founders between 3–8 clients who can feel the chaos approaching. For founders who have already passed the fracture point and cannot understand why everything broke at once.',
+  contents:['The Founder-as-CPU problem — why your cognition is the rate-limiting resource','The 10-client fracture point — a clinical anatomy of what breaks and in what order','Manual operations vs infrastructure — the structural difference','The 3 systems every business must install before client 8 (not after)','A pre-scale checklist — 12 questions before you take on new work','Case study: an anonymised Kenyan service business, before and after the fracture'],
+  cta:'Enter the Studio to purchase →',
+},
+pb03: {
+  code:'PB-03 · ARCHITECT · PHASE 2 · FLAGSHIP',
+  title:'The Sovereign Vocabulary Kit',
+  price:'KES 1,999',
+  sub:'PDF PLAYBOOK + NOTION TEMPLATE · INSTANT DELIVERY',
+  intro:'Semantic Decay is the pathology that nobody notices until it is advanced. It begins when your team uses generic words — "follow up", "check in", "handle it" — where specific words belong. Information degrades at every handoff. Decisions are made on different assumptions. Clients hear something different from what you mean. The UBUNTU OS is the antidote: a proprietary vocabulary system that gives every role, process, and decision in your business a single, unambiguous word that belongs only to you. This playbook teaches you to build it, implement it, and maintain it as your team grows.',
+  ideal:'For: Founders managing a team of 2 or more people. For any business where miscommunication is a recurring problem. For founders who have hired well but still feel like information is consistently lost between people.',
+  contents:['What Semantic Decay is and why it costs African businesses more than any other pathology','The UBUNTU OS — Ian\'s proprietary vocabulary framework, fully explained','How to run a Vocabulary Audit with your team (90-minute workshop guide included)','The 20 most dangerous generic words in African business — and their sovereign replacements','Building your own Vocabulary OS — fillable Notion template included','How vocabulary connects to access control, onboarding, and client communication','Maintenance — how to keep the vocabulary precise and alive as the team grows'],
+  cta:'Enter the Studio to purchase →',
+},
+pb04: {
+  code:'PB-04 · ARCHITECT · PHASE 2',
+  title:'Build Your First Logic Tree',
+  price:'KES 1,499',
+  sub:'PDF PLAYBOOK + TEMPLATE · INSTANT DELIVERY',
+  intro:'A Logic Tree is not an SOP. An SOP is a document that suggests a behaviour. A Logic Tree is an algorithm that enforces a decision — by a team member, or eventually by a system. The difference is the difference between "we should handle complaints this way" and "complaints are handled this way because the system does not allow any other path." This playbook teaches you to take your most time-consuming repeating decision and turn it into a tree that your team — or your automation stack — can execute without your involvement.',
+  ideal:'For: Founders who find themselves answering the same questions repeatedly. For anyone whose business cannot make a decision without their direct input. For founders ready to move from advice-giving to architecture-installing.',
+  contents:['What a Logic Tree is — and why it produces a different outcome than an SOP','The 3 decision types that exist in every African business: pricing, delegation, escalation','How to map a decision tree from memory in 45 minutes (guided worksheet)','Turning the tree into enforceable infrastructure using Notion, Airtable, or Make.com — no code required','Worked example 1: a service business pricing decision tree (before/after)','Worked example 2: a complaint escalation tree for an e-commerce operation'],
+  cta:'Enter the Studio to purchase →',
+},
+pb05: {
+  code:'PB-05 · INSTALL · PHASE 3',
+  title:'The Async Business',
+  price:'KES 1,499',
+  sub:'PDF PLAYBOOK · INSTANT DELIVERY',
+  intro:'The Sync Call Tax is real and measurable. Every hour spent in a meeting that could have been a memo is a billable hour lost, a decision delayed, and knowledge that evaporates when the call ends. For East African founders, this tax is compounded by WhatsApp culture — where the instinct to call, voice-note, or schedule a meeting for any question above minor importance is deeply embedded. This playbook gives you a complete, step-by-step system to move your operations async. It is built specifically for Kenyan and East African teams, with tools that actually work in the local context.',
+  ideal:'For: Founders whose calendars are full and whose output is not matching their hours invested. For anyone managing a remote or hybrid team. For businesses where WhatsApp is the primary operational communication channel.',
+  contents:['Calculating your Sync Call Tax — a real KES number you can compute in 20 minutes','The 4 meeting types that can be eliminated immediately without any loss','The Living Document stack — what tools actually work reliably in Kenya and East Africa','Moving your team off WhatsApp for decisions — a 3-week transition plan with daily steps','The weekly async rhythm — what a Monday to Friday looks like without any calls','How to handle clients who demand calls — a script and a protocol that preserves relationships'],
+  cta:'Enter the Studio to purchase →',
+},
+pb06: {
+  code:'PB-06 · INSTALL · PHASE 3 · UNIQUE TO EAST AFRICA',
+  title:'Daraja for Non-Developers',
+  price:'KES 1,999',
+  sub:'PDF PLAYBOOK · INSTANT DELIVERY',
+  intro:'The Daraja API is Safaricom\'s developer gateway for M-Pesa automation. It is the most powerful financial infrastructure tool available to any business operating in Kenya — and the overwhelming majority of founders who should be using it are not, because every existing guide to Daraja is written by developers for developers. This playbook was written for the founder who collects 50, 100, or 500 M-Pesa payments per month and is still doing it manually, one by one. It explains what Daraja can automate in your business, how to build the most critical flows without writing code using Make.com, and how to brief a developer when you need something more complex.',
+  ideal:'For: Any Kenyan or East African founder collecting M-Pesa payments. For anyone whose payment reconciliation process involves manually reading M-Pesa notifications. For founders ready to turn payment confirmation into an automated trigger for delivery, access, or follow-up.',
+  contents:['What Daraja actually is — a plain-language explanation with no technical prerequisites','The 6 M-Pesa flows every Kenyan business should automate (and what each one costs you to do manually)','STK Push vs C2B vs B2C — when to use each and what it takes to set up','Building a payment-triggered automation with Make.com — a full walkthrough, no code','How to brief a developer on a Daraja integration — a ready-to-use brief template','Real cost comparison: manual M-Pesa processing vs automated Daraja pipeline (KES savings calculated)','Case study: a service business collecting 200+ payments per month without touching a phone'],
+  cta:'Enter the Studio to purchase →',
+},
+pb07: {
+  code:'PB-07 · EVOLVE · PHASE 4',
+  title:'The 90-Day Re-Audit',
+  price:'KES 999',
+  sub:'PDF PLAYBOOK · INSTANT DELIVERY',
+  intro:'Sovereign infrastructure regresses. This is not a failure of discipline — it is a structural consequence of growth. A business that was healthy at 5 clients develops new Delegation Deficits at 20. New hires arrive without vocabulary onboarding and begin Semantic Decay from day one. A contractor leaves and their access is not revoked immediately, creating a Structural Governance Crisis that takes months to detect. The 90-Day Re-Audit is the maintenance protocol that catches these regressions before they compound into operational crises. It is a half-day process, run alone, every quarter.',
+  ideal:'For: Any founder who has completed the Scan phase and installed at least one system. For businesses that have grown since their last Gap Score. For founders who sense that something has drifted but cannot locate what.',
+  contents:['Why sovereign infrastructure regresses — the 4 growth triggers that create new pathologies','The 90-Day Re-Audit protocol — a full 3-hour self-audit workshop you run alone','Re-scoring your Gap Score — how to compare against your original baseline and read the delta','The 10 early warning signals of a regression event (most are visible 3–6 weeks before the crisis)','When to run the Re-Audit yourself versus when to commission an external audit from Ian'],
+  cta:'Enter the Studio to purchase →',
+},
+bundle: {
+  code:'PB-BUNDLE · ALL PHASES · MAXIMUM VALUE',
+  title:'The Sovereign Founder Stack',
+  price:'KES 3,500',
+  sub:'3-PLAYBOOK BUNDLE · SAVE KES 1,497 · INDIVIDUAL VALUE KES 4,997',
+  intro:'The three playbooks that produce the fastest operational transformation, combined into one purchase. The Scan, the Vocabulary, and the Async protocols — the three changes that affect every founder\'s daily experience of their business within the first 30 days of implementation. The bundle is the recommended entry point for any founder who wants to move through the first two phases of S.A.N.E. without deciding where to begin.',
+  ideal:'For: Founders ready to commit to operational transformation rather than incremental improvement. For anyone who wants to begin the S.A.N.E. framework from the most leveraged entry point.',
+  bundle_items:[
+    {code:'PB-01',name:'The 48-Hour Business Scan',price:'KES 1,499'},
+    {code:'PB-03',name:'The Sovereign Vocabulary Kit',price:'KES 1,999'},
+    {code:'PB-05',name:'The Async Business',price:'KES 1,499'},
+  ],
+  contents:['All contents of PB-01: The 48-Hour Business Scan','All contents of PB-03: The Sovereign Vocabulary Kit + Notion Template','All contents of PB-05: The Async Business','Combined Gap Score workbook — one document, three tools in sequence','Recommended 30-day implementation calendar'],
+  cta:'Enter the Studio to purchase →',
+},
+};
+
+function open_sheet(id) {
+  const d = sheets[id];
+  if (!d) return;
+  let html = `
+    <button class="sheet-close" onclick="close_sheet()">CLOSE ×</button>
+    <p class="sheet-code">${d.code}</p>
+    <h2 class="sheet-title">${d.title}</h2>
+    <p class="sheet-price">${d.price}</p>
+    <p class="sheet-price-sub">${d.sub}</p>
+    <div class="sheet-rule"></div>
+    <p class="sheet-intro">${d.intro}</p>
+    <div class="sheet-ideal">
+      <p class="sheet-ideal-label">IDEAL FOR</p>
+      <p>${d.ideal}</p>
+    </div>`;
+  if (d.bundle_items) {
+    html += `<div class="sheet-section"><p class="sheet-section-label">WHAT IS INCLUDED</p>
+    <div class="bundle-grid">`;
+    d.bundle_items.forEach(i => {
+      html += `<div class="bundle-item"><p class="bundle-item-code">${i.code}</p><p class="bundle-item-name">${i.name}</p><p class="bundle-item-price">${i.price}</p></div>`;
+    });
+    html += `</div></div>`;
+  }
+  html += `<div class="sheet-section"><p class="sheet-section-label">CONTENTS</p>
+    <ul class="sheet-contents">`;
+  d.contents.forEach(c => { html += `<li>${c}</li>`; });
+  html += `</ul></div><a class="sheet-cta" href="https://media.dullugroup.co.ke" target="_blank">${d.cta}</a>`;
+  document.getElementById('sheet-content').innerHTML = html;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function close_sheet() { document.getElementById('overlay').classList.remove('open'); document.body.style.overflow = ''; }
+function close_sheet_bg(e) { if (e.target.classList.contains('overlay-bg') || e.target === document.getElementById('overlay')) close_sheet(); }
+
+function filter(phase, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.pb-card').forEach(c => {
+    const show = phase === 'all' || c.dataset.phase === phase || c.dataset.phase === 'all';
+    c.style.display = show ? '' : 'none';
+  });
+}
+
+// Theme
+const saved = localStorage.getItem('dullu-theme');
+if (saved) document.documentElement.setAttribute('data-theme', saved);
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('dullu-theme', next);
+  document.getElementById('ti').innerHTML = next === 'dark'
+    ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+    : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+}
+if (saved === 'dark') document.getElementById('ti').innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } }), {threshold:.05});
+document.querySelectorAll('.settle').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

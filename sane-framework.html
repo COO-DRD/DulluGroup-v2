@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The S.A.N.E. Framework — DR.DULLU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --parchment: #F5F2ED;
+  --parchment-2: #EDE9E1;
+  --parchment-3: #E3DDD4;
+  --bean: #2D241E;
+  --bean-2: #3D3028;
+  --bean-muted: rgba(45,36,30,0.45);
+  --cognac: #8B4513;
+  --cognac-light: rgba(139,69,19,0.10);
+  --stella: #C8A96E;
+  --border: rgba(45,36,30,0.10);
+  --grain-opacity: 0.035;
+}
+[data-theme="dark"] {
+  --parchment: #1C1712;
+  --parchment-2: #241E18;
+  --parchment-3: #2D2620;
+  --bean: #F0EBE3;
+  --bean-2: #D9D0C5;
+  --bean-muted: rgba(240,235,227,0.45);
+  --cognac: #C4763A;
+  --cognac-light: rgba(196,118,58,0.12);
+  --stella: #D4B882;
+  --border: rgba(240,235,227,0.10);
+  --grain-opacity: 0.055;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--parchment);
+  color: var(--bean);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  transition: background 0.3s ease, color 0.3s ease;
+  position: relative;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+  pointer-events: none;
+  z-index: 999;
+}
+.page { max-width: 760px; margin: 0 auto; padding: 0 2rem; }
+
+/* TYPOGRAPHY */
+.display { font-family: 'Cormorant Garamond', serif; font-weight: 400; }
+.display-italic { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; }
+.mono { font-family: 'JetBrains Mono', monospace; font-weight: 300; font-size: 0.65rem; letter-spacing: 0.06em; color: var(--bean-muted); }
+.body-text { font-family: 'DM Sans', sans-serif; }
+
+/* NAVIGATION */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  padding: 1.5rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: transparent;
+  z-index: 100;
+  mix-blend-mode: normal;
+}
+.nav-mark { font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; letter-spacing: 0.2em; color: var(--bean); text-decoration: none; }
+.nav-mark:hover { color: var(--cognac); }
+.nav-links { display: flex; gap: 2.5rem; align-items: center; }
+.nav-links a { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.08em; color: var(--bean-muted); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--cognac); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding-bottom: 8rem;
+  padding-top: 6rem;
+  border-bottom: 1px solid var(--border);
+}
+.hero-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; color: var(--cognac); margin-bottom: 2rem; }
+.hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(4rem, 10vw, 8rem); font-weight: 400; line-height: 0.92; letter-spacing: -0.02em; color: var(--bean); margin-bottom: 1.5rem; }
+.hero-title em { font-style: italic; color: var(--cognac); }
+.hero-subtitle { font-family: 'DM Sans', sans-serif; font-size: 1.05rem; color: var(--bean-muted); max-width: 52ch; line-height: 1.7; margin-bottom: 3rem; }
+.hero-rule { width: 100%; height: 1px; background: var(--cognac); transform-origin: left; animation: drawRule 0.8s cubic-bezier(0.25,0.46,0.45,0.94) 0.3s both; }
+@keyframes drawRule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* RULE */
+.rule { width: 100%; height: 1px; background: var(--border); margin: 5rem 0; }
+.rule-cognac { background: var(--cognac); }
+
+/* SECTION LABELS */
+.section-label { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; color: var(--bean-muted); margin-bottom: 3rem; }
+
+/* PHASE BLOCKS */
+.phase-intro { margin-bottom: 6rem; }
+.phase-intro .phase-number { font-family: 'Cormorant Garamond', serif; font-size: clamp(6rem,14vw,11rem); font-weight: 400; line-height: 1; color: var(--parchment-3); position: absolute; right: -1rem; top: -2rem; pointer-events: none; user-select: none; }
+.phase-block { position: relative; padding: 4rem 0; border-top: 1px solid var(--border); }
+.phase-block:last-child { border-bottom: 1px solid var(--border); }
+.phase-header { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: start; margin-bottom: 2.5rem; }
+.phase-letter { font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 400; line-height: 1; color: var(--cognac); flex-shrink: 0; }
+.phase-title-block {}
+.phase-code { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; color: var(--bean-muted); margin-bottom: 0.5rem; }
+.phase-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,5vw,3.5rem); font-weight: 400; line-height: 1.1; margin-bottom: 0.4rem; }
+.phase-verb { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--cognac); font-style: italic; }
+.phase-body { padding-left: 7rem; }
+.phase-desc { font-family: 'DM Sans', sans-serif; font-size: 1.05rem; line-height: 1.85; color: var(--bean-2); margin-bottom: 2rem; }
+.phase-output { margin-top: 1.5rem; padding: 1.5rem; background: var(--parchment-2); border-left: 2px solid var(--cognac); }
+.phase-output-label { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; color: var(--bean-muted); margin-bottom: 0.6rem; }
+.phase-output p { font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--bean-2); line-height: 1.6; }
+.phase-questions { margin-top: 2rem; }
+.phase-q { display: flex; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--border); align-items: flex-start; }
+.phase-q:first-child { border-top: none; }
+.phase-q-num { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--bean-muted); min-width: 2.5rem; padding-top: 0.15rem; }
+.phase-q-text { font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: var(--bean-2); line-height: 1.6; }
+
+/* PILLARS */
+.pillar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin: 3rem 0; }
+.pillar-cell { background: var(--parchment); padding: 2.5rem 2rem; }
+.pillar-code { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; color: var(--cognac); margin-bottom: 1rem; }
+.pillar-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; line-height: 1.2; margin-bottom: 1rem; }
+.pillar-desc { font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--bean-2); line-height: 1.7; }
+
+/* MANIFESTO */
+.manifesto-block { padding: 5rem 0; }
+.manifesto-block blockquote { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.4rem,3vw,2rem); font-style: italic; font-weight: 400; line-height: 1.7; color: var(--bean); max-width: 55ch; }
+.manifesto-block blockquote + blockquote { margin-top: 2.5rem; }
+
+/* PRODUCTS GRID */
+.products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin: 2rem 0; }
+.product-cell { background: var(--parchment); padding: 2rem; cursor: pointer; transition: background 0.2s; }
+.product-cell:hover { background: var(--parchment-2); }
+.product-phase { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; color: var(--cognac); margin-bottom: 0.5rem; }
+.product-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 400; line-height: 1.3; margin-bottom: 0.5rem; }
+.product-price { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--bean-muted); }
+
+/* FLOW CHAIN */
+.flow-chain { margin: 3rem 0; }
+.flow-step { display: flex; gap: 2rem; padding: 1.5rem 0; border-top: 1px solid var(--border); align-items: center; }
+.flow-step:last-child { border-bottom: 1px solid var(--border); }
+.flow-letter { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 400; color: var(--cognac); min-width: 3.5rem; line-height: 1; }
+.flow-arrow { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--bean-muted); }
+.flow-content {}
+.flow-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; margin-bottom: 0.3rem; }
+.flow-desc { font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--bean-muted); }
+
+/* FOOTER */
+footer { padding: 3rem 0 2rem; border-top: 1px solid var(--cognac); display: flex; justify-content: space-between; align-items: center; margin-top: 8rem; }
+.footer-left { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--bean-muted); }
+.footer-right { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--bean-muted); cursor: default; }
+.footer-right:hover { color: var(--cognac); }
+
+/* THEME TOGGLE */
+.theme-toggle { position: fixed; bottom: 2rem; right: 2rem; z-index: 200; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+.theme-toggle svg { width: 18px; height: 18px; stroke: var(--bean-muted); fill: none; stroke-width: 1.5; transition: stroke 0.2s; }
+.theme-toggle:hover svg { stroke: var(--cognac); }
+
+/* ENTER ANIMATIONS */
+.settle { opacity: 0; transform: translateY(20px); transition: opacity 0.6s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94); }
+.settle.in { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 640px) {
+  .phase-body { padding-left: 0; margin-top: 1rem; }
+  .phase-header { grid-template-columns: 1fr; gap: 0.5rem; }
+  .pillar-grid, .products-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-mark" href="#">DULLU GROUP</a>
+  <div class="nav-links">
+    <a href="#scan">S.A.N.E</a>
+    <a href="#pillars">Pillars</a>
+    <a href="#products">Products</a>
+    <span class="mono" style="color:var(--bean-muted)">UBUNTU OS · v1.0</span>
+  </div>
+</nav>
+
+<main>
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <p class="hero-eyebrow">DR.DULLU · PROPRIETARY METHODOLOGY · UBUNTU OS v1.0</p>
+      <h1 class="hero-title">The<br><em>S.A.N.E.</em><br>Framework</h1>
+      <p class="hero-subtitle">A clinical operating system for African founders who have outgrown generic business advice. Four phases. One sovereign outcome.</p>
+      <div class="hero-rule"></div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto-block settle">
+    <p class="section-label">THE_MANDATE · WHY THIS EXISTS</p>
+    <blockquote>"Most African businesses do not fail from lack of ambition. They fail from lack of architecture. The S.A.N.E. Framework is the installation sequence for sovereign infrastructure."</blockquote>
+    <blockquote>"Every pathology has a structural cause. Every structural cause has a fix. The fix is never motivation — it is always a system."</blockquote>
+    <p style="margin-top:3rem; font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--bean-muted);">— Ian (DR.DULLU) Dullu · Business Pathologist · Nairobi, Kenya</p>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- THE CHAIN OVERVIEW -->
+  <section class="settle" id="overview">
+    <p class="section-label">SYSTEM_OVERVIEW · THE FOUR PHASES</p>
+    <p style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; line-height:1.6; margin-bottom:2.5rem;">Each phase builds on the last. A business that completes all four phases does not merely improve — it becomes sovereign. It runs without the founder's constant presence. It compounds in value over decades, not quarters.</p>
+    <div class="flow-chain">
+      <div class="flow-step">
+        <span class="flow-letter">S</span>
+        <span class="flow-arrow">→</span>
+        <div class="flow-content">
+          <div class="flow-name">Scan</div>
+          <div class="flow-desc">Map the real operational chassis. Produce the Gap Score. Name the pathologies.</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <span class="flow-letter">A</span>
+        <span class="flow-arrow">→</span>
+        <div class="flow-content">
+          <div class="flow-name">Architect</div>
+          <div class="flow-desc">Design the sovereign replacement. Build the vocabulary. Draw the Logic Trees.</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <span class="flow-letter">N</span>
+        <span class="flow-arrow">→</span>
+        <div class="flow-content">
+          <div class="flow-name">Install</div>
+          <div class="flow-desc">Move logic from documents into running systems. Code enforces behaviour.</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <span class="flow-letter">E</span>
+        <span class="flow-arrow">→</span>
+        <div class="flow-content">
+          <div class="flow-name">Evolve</div>
+          <div class="flow-desc">Maintain, re-audit, and compound. Prevent the regression that follows growth.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- PHASE S — SCAN -->
+  <section class="phase-block settle" id="scan">
+    <div class="phase-header">
+      <div class="phase-letter">S</div>
+      <div class="phase-title-block">
+        <p class="phase-code">PHASE_01 · DIAGNOSTIC_LAYER</p>
+        <h2 class="phase-name">Scan</h2>
+        <p class="phase-verb">Read the business like a clinician reads a patient.</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <p class="phase-desc">Most founders believe they understand their operations. They do not. They understand a story about their operations — a narrative assembled from memory, filtered through optimism, and distorted by proximity. The Scan phase removes the narrative. It maps what is actually running: the real process (not the assumed one), the real bottlenecks (not the symptoms), and the real pathology (not the surface complaint).</p>
+      <p class="phase-desc">The primary tool is the <strong>Gap Score</strong> — a 100-point clinical index measuring your business's operational sovereignty. A score below 40 indicates a critical structural failure in progress. A score above 70 indicates a business that can survive the temporary absence of its founder.</p>
+      <p class="phase-desc">Scanning is not comfortable. It reveals that the problem you thought was about your team is actually about your communication architecture. The problem you thought was about cash flow is actually about Semantic Decay. Every surface symptom has a structural root. The Scan finds the root.</p>
+
+      <div class="phase-output">
+        <p class="phase-output-label">SCAN_DELIVERABLES · WHAT YOU PRODUCE</p>
+        <p>Gap Score (0–100) · Operational Map · Primary UBUNTU OS Pathology · Secondary Signal List · Recommended Architect phase entry point</p>
+      </div>
+
+      <div class="phase-questions">
+        <p style="font-family:'JetBrains Mono',monospace; font-size:0.62rem; color:var(--bean-muted); margin-bottom:1rem; letter-spacing:0.08em;">DIAGNOSTIC_SIGNALS · THE FIVE UBUNTU OS PATHOLOGIES</p>
+        <div class="phase-q">
+          <span class="phase-q-num">P1</span>
+          <span class="phase-q-text"><strong style="font-family:'Cormorant Garamond',serif; font-size:1.1rem;">Delegation Deficit.</strong> Decisions cannot be made without your explicit approval. Routine operations require your physical or digital presence. The business is renting your cognition by the hour. <em style="color:var(--bean-muted)">Cure: Algorithmic decision trees and asynchronous approval protocols.</em></span>
+        </div>
+        <div class="phase-q">
+          <span class="phase-q-num">P2</span>
+          <span class="phase-q-text"><strong style="font-family:'Cormorant Garamond',serif; font-size:1.1rem;">Semantic Decay.</strong> Your team uses generic words for specific things. Information degrades at every handoff. Your value proposition confuses your own clients. <em style="color:var(--bean-muted)">Cure: Installation of the UBUNTU OS vocabulary system across all touchpoints.</em></span>
+        </div>
+        <div class="phase-q">
+          <span class="phase-q-num">P3</span>
+          <span class="phase-q-text"><strong style="font-family:'Cormorant Garamond',serif; font-size:1.1rem;">The Formalisation Trap.</strong> You have SOPs that nobody reads. Processes are documented but not enforced by the architecture itself. Paper compliance masquerading as infrastructure. <em style="color:var(--bean-muted)">Cure: Move logic from documents into software. Code enforces behaviour; documents merely suggest it.</em></span>
+        </div>
+        <div class="phase-q">
+          <span class="phase-q-num">P4</span>
+          <span class="phase-q-text"><strong style="font-family:'Cormorant Garamond',serif; font-size:1.1rem;">Structural Governance Crisis.</strong> Access control is chaotic. Sensitive data travels over WhatsApp. You cannot instantly revoke access for offboarded contractors. Your business has no memory beyond its founder. <em style="color:var(--bean-muted)">Cure: Centralised identity management and Role-Based Access Control.</em></span>
+        </div>
+        <div class="phase-q">
+          <span class="phase-q-num">P5</span>
+          <span class="phase-q-text"><strong style="font-family:'Cormorant Garamond',serif; font-size:1.1rem;">The Sync Call Tax.</strong> Your calendar is full of meetings that could have been memos. Knowledge is lost when the call ends. You are paying a compounding cognitive tax on every hour of real work. <em style="color:var(--bean-muted)">Cure: Async-by-default culture via living documents, Loom, and tracked milestone boards.</em></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASE A — ARCHITECT -->
+  <section class="phase-block settle" id="architect">
+    <div class="phase-header">
+      <div class="phase-letter">A</div>
+      <div class="phase-title-block">
+        <p class="phase-code">PHASE_02 · DESIGN_LAYER</p>
+        <h2 class="phase-name">Architect</h2>
+        <p class="phase-verb">Design the replacement chassis from first principles.</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <p class="phase-desc">The Architect phase is not about optimising what currently exists. It is about designing what should exist. A business built on the Architect phase does not improve its broken processes — it replaces them with designed infrastructure that makes the broken processes impossible.</p>
+      <p class="phase-desc">The centrepiece of this phase is the <strong>Architecture Memo</strong> — a living document that contains the complete sovereign design for your operational chassis: every decision tree, every vocabulary term, every access protocol, every async rhythm. It is not a strategy document. It is a construction document. It tells the installer exactly what to build.</p>
+      <p class="phase-desc">The secondary tool is the <strong>UBUNTU OS</strong> — the proprietary vocabulary system that ends Semantic Decay. Every role, every process, every decision is given a single unambiguous word that belongs only to your business. When a team shares precise vocabulary, information stops degrading at every handoff. The business stops running on interpretation and starts running on shared meaning.</p>
+
+      <div class="phase-output">
+        <p class="phase-output-label">ARCHITECT_DELIVERABLES · WHAT YOU PRODUCE</p>
+        <p>Architecture Memo (living document) · UBUNTU OS Vocabulary Map · Logic Trees for top 3 decision types · Access Control Design · Async Communication Protocol</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASE N — INSTALL -->
+  <section class="phase-block settle" id="install">
+    <div class="phase-header">
+      <div class="phase-letter">N</div>
+      <div class="phase-title-block">
+        <p class="phase-code">PHASE_03 · INSTALLATION_LAYER</p>
+        <h2 class="phase-name">Install</h2>
+        <p class="phase-verb">Move logic from documents into running infrastructure.</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <p class="phase-desc">Documents suggest. Code enforces. The Install phase is the transition from design to operating reality. Everything produced in the Architect phase — the Logic Trees, the vocabulary protocols, the access systems — gets built into infrastructure that runs independently of the founder's involvement.</p>
+      <p class="phase-desc">For Kenyan and East African founders, this phase includes something most global frameworks ignore entirely: <strong>payment infrastructure</strong>. The Daraja API — Safaricom's M-Pesa developer platform — is the most powerful financial automation tool available to businesses in the region, yet the overwhelming majority of founders collecting hundreds of M-Pesa payments per month are still doing it manually, one by one, reading notifications off a feature phone screen.</p>
+      <p class="phase-desc">Artisanal Industrialism is the philosophy of this phase: build with the precision of traditional African craft, the intentionality of a master maker, and the efficiency of modern automation. Not importing Western SaaS stacks wholesale. Building lean, context-aware, Daraja-native infrastructure that fits the actual operating environment of an East African business.</p>
+
+      <div class="phase-output">
+        <p class="phase-output-label">INSTALL_DELIVERABLES · WHAT YOU PRODUCE</p>
+        <p>Running Daraja payment automation · Supabase data infrastructure · Client portal (magic link access) · Async delivery pipeline · Make.com automation stack · Role-Based Access Control implementation</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASE E — EVOLVE -->
+  <section class="phase-block settle" id="evolve">
+    <div class="phase-header">
+      <div class="phase-letter">E</div>
+      <div class="phase-title-block">
+        <p class="phase-code">PHASE_04 · COMPOUNDING_LAYER</p>
+        <h2 class="phase-name">Evolve</h2>
+        <p class="phase-verb">Maintain the sovereignty. Prevent the regression.</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <p class="phase-desc">Growth creates new pathologies. A business that was healthy at five clients develops new Delegation Deficits at twenty. The Formalisation Trap re-emerges when new hires arrive without vocabulary onboarding. Structural Governance Crises resurface when a contractor leaves and their access is not immediately revoked.</p>
+      <p class="phase-desc">The Evolve phase is the maintenance protocol for sovereign infrastructure. Every 90 days, a Re-Audit is run. The Gap Score is updated. The Architecture Memo is reviewed. The UBUNTU OS vocabulary is checked for drift. This is not optional maintenance — it is the discipline that separates businesses that reached sovereignty and stayed there from those that regressed under the pressure of growth.</p>
+      <p class="phase-desc">The explicit target of this phase is <strong>multi-generational scale</strong>: infrastructure that outlasts the founder, survives a key hire's departure, and compounds in value over decades. Every system designed and installed in the S.A.N.E. framework is judged against this standard before it is considered complete.</p>
+
+      <div class="phase-output">
+        <p class="phase-output-label">EVOLVE_DELIVERABLES · WHAT YOU PRODUCE</p>
+        <p>90-Day Re-Audit report · Updated Gap Score · Vocabulary drift report · Regression signals list · Next quarter remediation plan</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- THE FOUR PILLARS -->
+  <section class="settle" id="pillars">
+    <p class="section-label">UBUNTU_OS · THE FOUR SOVEREIGN PILLARS</p>
+    <p style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; line-height:1.6; margin-bottom:2.5rem; max-width:55ch;">The S.A.N.E. Framework rests on four intellectual pillars. Each phase draws from all four. Each product maps to at least one. Together, they constitute the UBUNTU OS — the cognitive architecture of a sovereign African business.</p>
+    <div class="pillar-grid">
+      <div class="pillar-cell">
+        <p class="pillar-code">PILLAR_01 · SCAN ↔ ARCHITECT</p>
+        <h3 class="pillar-name">Systems Pathology</h3>
+        <p class="pillar-desc">The discipline of reading a business as a clinician reads a patient — identifying the root pathology, not the surface symptom. Delegation Deficit is never about trust. Semantic Decay is never about communication. Every problem has a structural cause. Finding it is the first act of sovereignty.</p>
+      </div>
+      <div class="pillar-cell">
+        <p class="pillar-code">PILLAR_02 · ARCHITECT</p>
+        <h3 class="pillar-name">Sovereign Vocabulary</h3>
+        <p class="pillar-desc">African businesses lose precision through borrowed language. The UBUNTU OS is a proprietary vocabulary system that gives every role, process, and decision a single unambiguous word. When a team shares vocabulary, information stops degrading at every handoff. Precision is a competitive moat.</p>
+      </div>
+      <div class="pillar-cell">
+        <p class="pillar-code">PILLAR_03 · INSTALL</p>
+        <h3 class="pillar-name">Artisanal Industrialism</h3>
+        <p class="pillar-desc">The philosophy of building digital systems with the precision and cultural intentionality of traditional African craft. Not importing Western SaaS stacks whole. Building lean, Daraja-native, context-aware infrastructure that fits the actual operating environment. The maker's philosophy applied to digital systems.</p>
+      </div>
+      <div class="pillar-cell">
+        <p class="pillar-code">PILLAR_04 · EVOLVE</p>
+        <h3 class="pillar-name">Multi-Generational Scale</h3>
+        <p class="pillar-desc">The explicit rejection of next-funding-round thinking. Sovereign infrastructure is built to outlast the founder, survive a key hire's departure, and compound in value over decades. Every system is judged against this standard before it is installed. The foundation must survive the founder.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- PRODUCTS THAT TEACH THIS -->
+  <section class="settle" id="products">
+    <p class="section-label">PRODUCT_CATALOG · LEARN THE FRAMEWORK</p>
+    <p style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; line-height:1.6; margin-bottom:2.5rem; max-width:55ch;">Every product in the DR.DULLU catalog teaches one or more phases of S.A.N.E. Begin where you are. The framework meets you there.</p>
+    <div class="products-grid">
+      <div class="product-cell">
+        <p class="product-phase">SCAN · PB-01</p>
+        <p class="product-title">The 48-Hour Business Scan</p>
+        <p class="product-price">KES 1,499 · PDF PLAYBOOK</p>
+      </div>
+      <div class="product-cell">
+        <p class="product-phase">SCAN · PB-02</p>
+        <p class="product-title">Why Your Business Breaks at 10 Clients</p>
+        <p class="product-price">KES 999 · PDF PLAYBOOK</p>
+      </div>
+      <div class="product-cell">
+        <p class="product-phase">ARCHITECT · PB-03</p>
+        <p class="product-title">The Sovereign Vocabulary Kit</p>
+        <p class="product-price">KES 1,999 · PDF + NOTION TEMPLATE</p>
+      </div>
+      <div class="product-cell">
+        <p class="product-phase">ARCHITECT · PB-04</p>
+        <p class="product-title">Build Your First Logic Tree</p>
+        <p class="product-price">KES 1,499 · PDF + TEMPLATE</p>
+      </div>
+      <div class="product-cell">
+        <p class="product-phase">INSTALL · PB-05</p>
+        <p class="product-title">The Async Business</p>
+        <p class="product-price">KES 1,499 · PDF PLAYBOOK</p>
+      </div>
+      <div class="product-cell">
+        <p class="product-phase">INSTALL · PB-06</p>
+        <p class="product-title">Daraja for Non-Developers</p>
+        <p class="product-price">KES 1,999 · PDF PLAYBOOK</p>
+      </div>
+      <div class="product-cell">
+        <p class="product-phase">EVOLVE · PB-07</p>
+        <p class="product-title">The 90-Day Re-Audit</p>
+        <p class="product-price">KES 999 · PDF PLAYBOOK</p>
+      </div>
+      <div class="product-cell" style="background:var(--parchment-2)">
+        <p class="product-phase">ALL PHASES · COURSE-01</p>
+        <p class="product-title">The Sovereign Operator</p>
+        <p class="product-price">KES 12,000 · 6-WEEK COURSE</p>
+      </div>
+    </div>
+    <p style="margin-top:1.5rem; font-family:'JetBrains Mono',monospace; font-size:0.62rem; color:var(--bean-muted); text-align:center;">ENTER THE STUDIO AT MEDIA.DULLUGROUP.CO.KE</p>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="page" style="width:100%; display:flex; justify-content:space-between; align-items:center;">
+    <span class="footer-left">© DULLU GROUP · NAIROBI</span>
+    <span class="footer-right">UBUNTU OS · v1.0</span>
+  </div>
+</footer>
+
+<!-- THEME TOGGLE -->
+<button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+  <svg id="theme-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
+
+<script>
+// Theme
+const saved = localStorage.getItem('dullu-theme');
+if (saved) document.documentElement.setAttribute('data-theme', saved);
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('dullu-theme', next);
+  const icon = document.getElementById('theme-icon');
+  if (next === 'dark') {
+    icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+  } else {
+    icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  }
+}
+// Apply saved icon on load
+if (saved === 'dark') {
+  document.getElementById('theme-icon').innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+}
+
+// Scroll animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.settle').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
